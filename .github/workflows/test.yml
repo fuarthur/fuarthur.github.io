@@ -21,3 +21,7 @@ jobs:
           package-manager-cache: false
       - name: Check the approved project files
         run: node scripts/check.mjs
+      - name: Run the English and Chinese gallery tours in Chrome
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test

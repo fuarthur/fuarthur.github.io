@@ -6,16 +6,8 @@
   <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#103447">
-  <meta name="description" content="Repair a bike-share trip, trace each dock’s count to its source rows, and replay a late batch with SQLite in your browser.">
-  <title>RowSignal | Campus bike trips</title>
-
-
-
-
-
-
-
-
+  <meta name="description" data-zh-content="在浏览器中使用 SQLite 修正骑行记录，查看各站点的出发行程及其来源，并重复导入迟到的数据。" content="Repair a bike-share trip, trace each dock’s count to its source rows, and replay a late batch with SQLite in your browser.">
+  <title data-zh="RowSignal | 校园单车行程">RowSignal | Campus bike trips</title>
   <link rel="icon" href="./mark.svg">
   <link rel="preload" href="./fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
@@ -41,72 +33,80 @@
     </marker>
     <symbol id="undo" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 1 1 0 12H9M10 4l-6 6 6 6"/></symbol>
   </svg>
-  <a href="#main" class="skip">Skip to trip audit</a>
+  <a href="#main" class="skip" data-zh="跳至行程核查">Skip to trip audit</a>
   <header>
     <div class="wrap bar">
       <div class="brand"><img src="./mark.svg" width="34" height="34" alt="">RowSignal</div>
-      <button id="sql" disabled><svg aria-hidden="true"><use href="#database"/></svg>View SQL</button>
+      <button id="sql" disabled><svg aria-hidden="true"><use href="#database"/></svg><span data-zh="查看 SQL">View SQL</span></button>
     </div>
   </header>
   <main id="main" class="wrap">
     <div class="intro">
       <div>
-        <h1>Campus bike trips</h1>
-        <p id="hint" role="status">Opening the sample trips in SQLite…</p>
+        <h1 data-zh="校园单车行程">Campus bike trips</h1>
+        <p id="hint" role="status" data-zh="正在用 SQLite 读取示例行程…">Opening the sample trips in SQLite…</p>
       </div>
       <div class="actions" hidden>
-        <button id="batch"><svg aria-hidden="true"><use href="#add"/></svg><span>Load late batch</span></button>
-        <button id="reset"><svg aria-hidden="true"><use href="#replay-icon"/></svg>Reset</button>
+        <button id="batch"><svg aria-hidden="true"><use href="#add"/></svg><span data-zh="导入迟到数据">Load late batch</span></button>
+        <button id="reset"><svg aria-hidden="true"><use href="#replay-icon"/></svg><span data-zh="重置">Reset</span></button>
       </div>
     </div>
-    <noscript>Enable JavaScript to run the trip audit in this browser.</noscript>
+    <noscript data-zh="请启用 JavaScript，在浏览器中核查行程。">Enable JavaScript to run the trip audit in this browser.</noscript>
     <p id="error" role="alert" hidden></p>
     <div id="workbench" hidden>
-      <section class="board" aria-label="Departure map and trip review">
-        <div class="map" role="group" aria-label="Counted departures by dock">
-          <div class="total"><svg aria-hidden="true"><use href="#cycle"/></svg><b id="accepted"></b> counted trips</div>
+      <section class="board" aria-label="Departure map and trip review" data-zh-label="出发站点地图和行程核查">
+        <div class="map" role="group" aria-label="Counted departures by dock" data-zh-label="各站点已计入的出发次数">
+          <div class="total"><svg aria-hidden="true"><use href="#cycle"/></svg><b id="accepted"></b> <span data-zh="趟行程已计入">counted trips</span></div>
           <svg class="routes" viewBox="0 0 840 492" preserveAspectRatio="none" aria-hidden="true"></svg>
           <div id="stations"></div>
-          <span class="map-hint"><svg aria-hidden="true"><use href="#marker"/></svg>Select a dock to trace departures</span>
+          <span class="map-hint"><svg aria-hidden="true"><use href="#marker"/></svg><span data-zh="点选站点，查看出发记录">Select a dock to trace departures</span></span>
         </div>
         <div id="inspector" role="region" aria-labelledby="inspector-title" tabindex="-1"></div>
       </section>
       <section id="records" aria-labelledby="ledger">
         <div class="ledger-head">
-          <h2 id="ledger">Source rows</h2>
-          <div id="filters" role="group" aria-label="Filter source rows">
-            <button data-filter="all" aria-pressed="true">All <span id="row-count"></span></button>
-            <button data-filter="accepted" aria-pressed="false">Counted <span id="trips"></span></button>
-            <button data-filter="quarantine" aria-pressed="false">Flagged <span id="quarantine"></span></button>
-            <button data-filter="duplicate" aria-pressed="false">Duplicates <span id="duplicates"></span></button>
+          <h2 id="ledger" data-zh="原始记录">Source rows</h2>
+          <div id="filters" role="group" aria-label="Filter source rows" data-zh-label="筛选原始记录">
+            <button data-filter="all" aria-pressed="true"><span data-zh="全部">All</span> <span id="row-count"></span></button>
+            <button data-filter="accepted" aria-pressed="false"><span data-zh="已计入">Counted</span> <span id="trips"></span></button>
+            <button data-filter="quarantine" aria-pressed="false"><span data-zh="待核查">Flagged</span> <span id="quarantine"></span></button>
+            <button data-filter="duplicate" aria-pressed="false"><span data-zh="重复">Duplicates</span> <span id="duplicates"></span></button>
           </div>
-          <button id="export"><svg aria-hidden="true"><use href="#download"/></svg>Export CSV</button>
+          <button id="export"><svg aria-hidden="true"><use href="#download"/></svg><span data-zh="导出 CSV">Export CSV</span></button>
         </div>
         <div class="ledger-paper">
           <table aria-labelledby="ledger">
-            <thead><tr><th scope="col">Trip</th><th scope="col">Departure</th><th scope="col">Arrival</th><th scope="col">Ride time</th><th scope="col">Status</th><th scope="col">Source file</th><th scope="col"><span class="sr">Inspect</span></th></tr></thead>
+            <thead><tr>
+              <th scope="col" data-zh="行程">Trip</th>
+              <th scope="col" data-zh="出发">Departure</th>
+              <th scope="col" data-zh="到达">Arrival</th>
+              <th scope="col" data-zh="骑行时长">Ride time</th>
+              <th scope="col" data-zh="状态">Status</th>
+              <th scope="col" data-zh="来源文件">Source file</th>
+              <th scope="col"><span class="sr" data-zh="查看详情">Inspect</span></th>
+            </tr></thead>
             <tbody></tbody>
           </table>
           <p class="empty" hidden></p>
         </div>
       </section>
-      <footer>Fictional bike-share records. SQLite runs in this tab. Reloading clears your edits.</footer>
+      <footer data-zh="共享单车记录均为虚构。SQLite 在当前标签页运行，刷新页面会清空修改。">Fictional bike-share records. SQLite runs in this tab. Reloading clears your edits.</footer>
     </div>
     <p class="sr" role="status" id="announcement"></p>
   </main>
   <dialog id="sql-dialog" aria-labelledby="sql-title">
     <div class="dialog-head">
-      <h2 id="sql-title">Trip audit SQL</h2>
-      <button class="icon" aria-label="Close SQL" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <h2 id="sql-title" data-zh="行程核查 SQL">Trip audit SQL</h2>
+      <button class="icon" aria-label="Close SQL" data-zh-label="关闭 SQL 窗口" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
-    <p>SQLite runs these statements in this tab. Only counted trips contribute to a dock’s departures.</p>
-    <button class="outline" id="save-db"><svg aria-hidden="true"><use href="#download"/></svg>Save SQLite file</button>
-    <pre tabindex="0" aria-label="SQL statements"><code></code></pre>
+    <p data-zh="SQLite 在当前标签页中执行以下语句。站点出发次数只统计已计入的行程。">SQLite runs these statements in this tab. Only counted trips contribute to a dock’s departures.</p>
+    <button class="outline" id="save-db"><svg aria-hidden="true"><use href="#download"/></svg><span data-zh="保存 SQLite 文件">Save SQLite file</span></button>
+    <pre tabindex="0" aria-label="SQL statements" data-zh-label="SQL 语句"><code></code></pre>
   </dialog>
   <dialog id="row-dialog" aria-labelledby="row-title">
     <div class="dialog-head">
       <h2 id="row-title"></h2>
-      <button class="icon" aria-label="Close trip details" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <button class="icon" aria-label="Close trip details" data-zh-label="关闭行程详情" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div id="detail"></div>
   </dialog>

@@ -4,14 +4,6 @@ import { icon } from './icons.js'
 import { setSpeaker } from './chrome.js'
 import questions from '../data/questions.js'
 
-const starting = {
-  tracetide: '#failure[hidden] ~ #lab[hidden]',
-  rowsignal: '#error[hidden] ~ #workbench[hidden]',
-  tilepress: '#loading:not([hidden])',
-  pairmargin: '#notice[hidden] ~ #lesson #next:disabled',
-  seatrelay: '#reset[hidden], #reset:disabled',
-}
-
 function quietFrame(doc) {
   if (!doc?.head || doc.querySelector('link[data-quiet]')) return
   const link = doc.createElement('link')
@@ -24,27 +16,35 @@ function quietFrame(doc) {
 
 function bindFrame(frame, exit, still, local) {
   const doc = frame.contentDocument
+  const main = doc?.querySelector('main')
   if (
-    !doc ||
-    !doc.body ||
+    !main ||
     doc.location.pathname !== new URL(frame.src).pathname ||
     !doc.querySelector('script[type="module"]') ||
-    !doc.querySelector(local ? 'main[data-demo-ready]' : 'main')
+    (local && !main.hasAttribute('data-demo-ready'))
   )
-    return false
+    return null
   for (const link of doc.links) {
     if (link.origin !== location.origin || link.pathname !== doc.location.pathname) {
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
     }
   }
+  doc.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+      return
+    const link = event.target.closest('a[href^="#"]:not([download]):not([target])')
+    if (!link || !link.hash) return
+    event.preventDefault()
+    doc.location.replace(link.href)
+  })
   if (still) quietFrame(doc)
   doc.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented || doc.querySelector('dialog[open]')) return
     e.preventDefault()
     exit()
   })
-  return true
+  return main
 }
 
 export function player(root, { route, lang, book, back, still, t, notify, view }) {
@@ -53,7 +53,7 @@ export function player(root, { route, lang, book, back, still, t, notify, view }
   const q = questions[p.id]
   const local = q[lang]
   const title = t('Open in a new tab', '在新标签页打开')
-  const demoLabel = p.local ? t('Interactive example', '互动实验') : t('Live demo', '英文演示')
+  const demoLabel = p.local ? t('Interactive example', '互动实验') : t('Live demo', '在线演示')
   const done = () => book.earned.has(p.id)
   const challengeLabel = () => (done() ? t('Star earned', '已获金星') : t('Challenge', '引导与挑战'))
   root.innerHTML = `<section class="viewer ${p.local ? 'example' : ''}">
@@ -140,6 +140,7 @@ export function player(root, { route, lang, book, back, still, t, notify, view }
         '再看看演示里的结果，换个答案试试。'
       )
     }
+    response.scrollIntoView({ block: 'nearest', behavior: 'instant' })
   }
   const container = root.querySelector('.viewport')
   const status = container.querySelector('.frame-state')
@@ -178,23 +179,22 @@ export function player(root, { route, lang, book, back, still, t, notify, view }
         opening()
       }
       observer?.disconnect()
-      if (!bindFrame(child, exit, still, p.local)) {
+      const main = bindFrame(child, exit, still, p.local)
+      if (!main) {
         stopWaiting()
         return failed()
       }
-      const doc = child.contentDocument
-      const pending = starting[p.id]
       const ready = () => {
-        if (pending && doc.querySelector(pending)) return false
+        if (!main.hasAttribute('data-demo-ready')) return false
         stopWaiting()
         child.inert = false
         status.hidden = true
-        hints.start(doc)
+        hints.start(main.ownerDocument)
         return true
       }
       if (ready()) return
       observer = new MutationObserver(ready)
-      observer.observe(doc.body, { subtree: true, childList: true, attributeFilter: ['hidden', 'disabled'] })
+      observer.observe(main, { attributeFilter: ['data-demo-ready'] })
     })
     container.append(child)
   }

@@ -4,6 +4,10 @@
   "type": "module",
   "scripts": {
     "check": "node scripts/check.mjs",
+    "test": "node --test scripts/gallery.test.mjs",
     "start": "node serve.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
   }
 }

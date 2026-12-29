@@ -70,7 +70,7 @@ nav a { padding: 0 14px; border: 1px solid #d1d1e3; }
 .report { padding: 25px; display: flex; flex-direction: column; align-self: stretch; justify-content: space-between; gap: 23px; }
 fieldset { position: relative; min-inline-size: 0; }
 legend, .breakdown h2 { float: left; font-size: 17px; font-weight: 650; line-height: 24px; letter-spacing: -.35px; }
-legend span { font-size: 14px; font-weight: 500; color: var(--grey); }
+legend span:last-child { font-size: 14px; font-weight: 500; color: var(--grey); }
 #total { float: right; line-height: 24px; font-size: 14px; color: var(--grey); }
 .sizes { clear: both; display: grid; padding-top: 12px; gap: 6px; grid-template-columns: repeat(5,1fr); }
 .sizes span { display: grid; place-items: center; height: 41px; border-radius: 8px; border: 1px solid var(--line); cursor: pointer; font-size: 15px; font-weight: 600; }
@@ -79,7 +79,7 @@ legend span { font-size: 14px; font-weight: 500; color: var(--grey); }
 #difference { font-size: clamp(25px,2.35vw,32px); line-height: 1.22; letter-spacing: -1px; font-weight: 700; }
 #difference.grown { color: #a43e1f; }
 .barName { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 500; margin-top: 15px; }
-.barName span { font-weight: 650; }
+.barName span:last-child { font-weight: 650; }
 .track { height: 10px; border-radius: 4px; background: #f0f0f7; margin-top: 6px; overflow: hidden; }
 .track div { height: 100%; border-radius: inherit; background: var(--violet); min-width: 1px; transition: width .18s ease; }
 #rawBar { background: #9999b9; }

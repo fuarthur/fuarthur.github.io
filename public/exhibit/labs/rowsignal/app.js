@@ -1,3 +1,5 @@
+import { t, zh } from "../locale.js"
+
 const $ = selector => document.querySelector(selector)
 
 function element(tag, style, ...content) {
@@ -36,11 +38,35 @@ const bends = {
   "ART-LIB": [540, 161], "HALL-LIB": [229, 51]
 }
 
+const stationNames = {
+  LIB: "图书馆", GYM: "体育中心", ENG: "工程楼",
+  ART: "美术馆", HALL: "宿舍楼", QUAD: "中心广场"
+}
+
 const issues = {
-  UNKNOWN_ORIGIN: "Unknown departure dock",
-  UNKNOWN_DESTINATION: "Unknown arrival dock",
-  INVALID_TIME: "Unreadable time",
-  INVALID_DURATION: "Arrival before departure"
+  UNKNOWN_ORIGIN: t("Unknown departure dock", "找不到出发站点"),
+  UNKNOWN_DESTINATION: t("Unknown arrival dock", "找不到到达站点"),
+  INVALID_TIME: t("Unreadable time", "时间格式有误"),
+  INVALID_DURATION: t("Arrival before departure", "到达时间早于出发时间")
+}
+
+const evidence = {
+  R105: "开锁记录显示，这辆单车当时在图书馆（LIB）。",
+  R107: "还车凭证上的时间是 09:08，晚于出发时间 08:54。",
+  R110: "还车记录显示，这辆单车停在中心广场（QUAD）。",
+  R114: "图书馆站点记录的还车时间是 09:40。"
+}
+
+function reason(row) {
+  if (!zh) return row.reason
+  switch (row.code) {
+    case "UNKNOWN_ORIGIN": return `没有编号为 ${row.origin} 的站点。`
+    case "UNKNOWN_DESTINATION": return `没有编号为 ${row.destination} 的站点。`
+    case "INVALID_TIME": return "请使用 HH:MM 格式的有效时间。"
+    case "INVALID_DURATION": return "到达时间必须晚于出发时间。"
+    case "TRIP_CONFLICT": return "行程详情与先前的记录不符。"
+    default: return row.reason
+  }
 }
 
 function midpoint([x1, y1], [x2, y2]) {
@@ -56,14 +82,16 @@ function download(name, content, type) {
 }
 
 function badge(row) {
-  if (row.status === "duplicate") return element("span", "badge duplicate", icon("copy"), "Duplicate")
-  if (row.status === "quarantine") return element("span", "badge warning", icon("flag"), "Flagged")
-  return element("span", "badge counted", icon("tick"), row.corrected ? "Corrected" : "Counted")
+  if (row.status === "duplicate") return element("span", "badge duplicate", icon("copy"), t("Duplicate", "重复"))
+  if (row.status === "quarantine") return element("span", "badge warning", icon("flag"), t("Flagged", "待核查"))
+  return element("span", "badge counted", icon("tick"), row.corrected ? t("Corrected", "已修正") : t("Counted", "已计入"))
 }
 
-const sourceName = row => row.source + ", line " + row.line
+const sourceName = row => t(`${row.source}, line ${row.line}`, `${row.source} 第 ${row.line} 行`)
 const tripCount = count => count + (count === 1 ? " trip" : " trips")
-const tripLabel = row => "Trip " + row.trip
+const tripLabel = row => t("Trip ", "行程 ") + row.trip
+const rideTime = minutes => minutes + t(" min", " 分钟")
+const fixDetail = row => t(row.fix.detail, evidence[row.trip] ?? row.fix.detail)
 const isFlagged = row => row.status === "quarantine"
 
 function start(lab) {
@@ -73,7 +101,7 @@ function start(lab) {
   let filter = "all"
 
   const station = id => state.stations.find(place => place.id === id)
-  const dockName = id => station(id)?.name ?? id
+  const dockName = id => (zh ? stationNames[id] : station(id)?.name) ?? id
   const record = id => state.rows.find(row => row.id === id)
   const panel = $("#inspector")
   const modal = $("#row-dialog")
@@ -100,7 +128,7 @@ function start(lab) {
   for (const place of state.stations) {
     const [x, y] = docks[place.id]
     const marker = button("station", () => trace(dock === place.id ? null : place.id),
-      element("b", "amount"), " ", element("span", "station-name", place.name), element("span", "sr"))
+      element("b", "amount"), " ", element("span", "station-name", dockName(place.id)))
     marker.dataset.station = place.id
     marker.style.left = x / 840 * 100 + "%"
     marker.style.top = y / 492 * 100 + "%"
@@ -114,7 +142,10 @@ function start(lab) {
     for (const place of state.stations) {
       const marker = markers.get(place.id)
       marker.querySelector("b").textContent = place.accepted
-      marker.querySelector(".sr").textContent = place.accepted === 1 ? " departure" : " departures"
+      marker.setAttribute("aria-label", t(
+        `${place.accepted} ${place.name} ${place.accepted === 1 ? "departure" : "departures"}`,
+        `${dockName(place.id)}，出发 ${place.accepted} 趟`
+      ))
       marker.setAttribute("aria-pressed", place.id === dock)
     }
     const routes = $(".routes")
@@ -142,21 +173,29 @@ function start(lab) {
     const line = [row.trip, raw.origin, raw.destination, raw.start, raw.end].join(",")
     detail.replaceChildren(
       element("p", "row-ref", badge(row), sourceName(row)),
-      element("h3", "", "Original CSV line"),
+      element("h3", "", t("Original CSV line", "CSV 原始行")),
       element("code", "csv", line)
     )
     if (row.status === "duplicate") {
       const first = record(row.duplicateOf)
-      detail.append(element("p", "", "The same trip ID already appears in " + sourceName(first) +
-        ". Only that earlier row counts."))
-      detail.append(button("outline", () => openRow(first), "Inspect first record"))
+      detail.append(element("p", "", t(
+        `The same trip ID already appears in ${sourceName(first)}. Only that earlier row counts.`,
+        `${sourceName(first)} 已有相同的行程编号，只计入较早的那条记录。`
+      )))
+      detail.append(button("outline", () => openRow(first), t("Inspect first record", "查看首次记录")))
     } else {
       if (row.status === "accepted") {
-        detail.append(element("p", "", dockName(row.origin) + " gets one departure and " +
-          row.minutes + " ride minutes for this trip to " + dockName(row.destination) + "."))
-      } else detail.append(element("p", "", row.reason + " This trip is excluded from all dock counts."))
+        const from = dockName(row.origin)
+        const to = dockName(row.destination)
+        detail.append(element("p", "", t(
+          `${from} gets one departure and ${row.minutes} ride minutes for this trip to ${to}.`,
+          `这趟从${from}到${to}的行程，为${from}计入 1 次出发和 ${row.minutes} 分钟骑行时间。`
+        )))
+      } else {
+        detail.append(element("p", "", reason(row) + t(" This trip is excluded from all dock counts.", "这趟行程不计入任何站点的统计。")))
+      }
       if (row.fix) {
-        detail.append(element("p", "", row.fix.detail))
+        detail.append(element("p", "", fixDetail(row)))
         detail.append(button("primary", () => {
           modal.close()
           reviewId = row.id
@@ -164,7 +203,7 @@ function start(lab) {
           drawMap()
           drawInspector()
           focusPanel()
-        }, row.corrected ? "View correction" : "Review issue"))
+        }, row.corrected ? t("View correction", "查看修正") : t("Review issue", "核查问题")))
       }
     }
     if (!modal.open) modal.showModal()
@@ -177,33 +216,39 @@ function start(lab) {
     const list = element("div", "departures")
     for (const row of departures) {
       list.append(button("departure", () => openRow(row),
-        element("span", "ride", element("b", "", row.start + " to " + dockName(row.destination)),
-          element("span", "ref", row.trip + " in " + sourceName(row))),
-        element("span", "time", row.minutes + " min"), icon("right")))
+        element("span", "ride", element("b", "", row.start + t(" to ", " 前往") + dockName(row.destination)),
+          element("span", "ref", row.trip + t(" in ", " · ") + sourceName(row))),
+        element("span", "time", rideTime(row.minutes)), icon("right")))
     }
     panel.replaceChildren(
-      element("div", "panel-head", element("h2", "", place.name), element("span", "dock-id", place.id)),
-      element("p", "dock-total", tripCount(place.accepted) + " departing here, " + place.minutes + " ride minutes."),
+      element("div", "panel-head", element("h2", "", dockName(dock)), element("span", "dock-id", place.id)),
+      element("p", "dock-total", t(
+        `${tripCount(place.accepted)} departing here, ${place.minutes} ride minutes.`,
+        `本站出发 ${place.accepted} 趟，共骑行 ${place.minutes} 分钟。`
+      )),
       list,
-      button("outline", () => trace(null), icon("left"), "Review queue"))
+      button("outline", () => trace(null), icon("left"), t("Review queue", "核查队列")))
   }
 
   function review(row, pending) {
-    const { field, value, detail } = row.fix
+    const { field, value } = row.fix
     const source = button("file-link", () => openRow(row), sourceName(row))
     const change = element("div", "change",
-      element("div", "", element("span", "", "Original"), element("s", "", row.original[field])),
+      element("div", "", element("span", "", t("Original", "原值")), element("s", "", row.original[field])),
       icon("arrow"),
-      element("div", "", element("span", "", row.corrected ? "Corrected" : "Suggested"), element("b", "", value)))
+      element("div", "", element("span", "", row.corrected ? t("Corrected", "已修正") : t("Suggested", "建议值")), element("b", "", value)))
     panel.replaceChildren(
-      element("div", "panel-head", element("h2", "", "Review queue"),
-        pending.length ? element("span", "badge warning", icon("flag"), pending.length + " flagged") :
-          element("span", "badge counted", icon("tick"), "All reviewed")),
+      element("div", "panel-head", element("h2", "", t("Review queue", "核查队列")),
+        pending.length ? element("span", "badge warning", icon("flag"), pending.length + t(" flagged", " 条待核查")) :
+          element("span", "badge counted", icon("tick"), t("All reviewed", "已全部核查"))),
       element("div", "row-ref", element("b", "", tripLabel(row)), source),
-      element("h3", "", row.corrected ? "Trip counted at " + dockName(row.origin) : issues[row.code]),
-      element("p", "reason", row.corrected ? row.start + " to " + row.end + ", " + row.minutes + " minutes." : row.reason),
+      element("h3", "", row.corrected ? t("Trip counted at ", "已计入出发站点 ") + dockName(row.origin) : issues[row.code]),
+      element("p", "reason", row.corrected ? t(
+        `${row.start} to ${row.end}, ${row.minutes} minutes.`,
+        `${row.start} 至 ${row.end}，骑行 ${row.minutes} 分钟。`
+      ) : reason(row)),
       change,
-      element("p", "evidence", detail)
+      element("p", "evidence", fixDetail(row))
     )
     const next = pending.find(item => item.id > row.id) ?? pending[0]
     const advance = () => {
@@ -213,12 +258,14 @@ function start(lab) {
     }
     if (row.corrected) {
       const action = next
-        ? button("primary", advance, "Next issue", icon("right"))
-        : button("primary", () => trace(row.origin), "Trace " + dockName(row.origin) + " trips", icon("marker"))
-      panel.append(action, button("secondary", () => amend(row), icon("undo"), "Undo correction"))
+        ? button("primary", advance, t("Next issue", "下一条"), icon("right"))
+        : button("primary", () => trace(row.origin), t(
+          `Trace ${dockName(row.origin)} trips`, `查看${dockName(row.origin)}的出发记录`
+        ), icon("marker"))
+      panel.append(action, button("secondary", () => amend(row), icon("undo"), t("Undo correction", "撤销修正")))
     } else {
-      panel.append(button("primary", () => amend(row), icon("tick"), "Apply correction"))
-      if (pending.length > 1) panel.append(button("secondary", advance, "Next issue", icon("right")))
+      panel.append(button("primary", () => amend(row), icon("tick"), t("Apply correction", "应用修正")))
+      if (pending.length > 1) panel.append(button("secondary", advance, t("Next issue", "下一条"), icon("right")))
     }
   }
 
@@ -243,10 +290,12 @@ function start(lab) {
     body.replaceChildren()
     for (const row of rows) {
       const open = button("row-button", () => openRow(row), row.trip)
-      open.setAttribute("aria-label", "Inspect " + row.trip + " in " + sourceName(row))
+      open.setAttribute("aria-label", t(
+        `Inspect ${row.trip} in ${sourceName(row)}`, `查看 ${sourceName(row)} 的行程 ${row.trip}`
+      ))
       const tr = element("tr", "",
         element("th", "", open), stop(row.origin, row.start), stop(row.destination, row.end),
-        element("td", "duration", row.minutes == null ? "—" : row.minutes + " min"),
+        element("td", "duration", row.minutes == null ? "—" : rideTime(row.minutes)),
         element("td", "status", badge(row)),
         element("td", "file", sourceName(row)),
         element("td", "chevron", icon("right")))
@@ -254,7 +303,7 @@ function start(lab) {
       tr.addEventListener("click", event => { if (!open.contains(event.target)) openRow(row) })
       body.append(tr)
     }
-    $(".empty").textContent = "All flagged rows have been corrected."
+    $(".empty").textContent = t("All flagged rows have been corrected.", "待核查的记录已全部修正。")
     $(".empty").hidden = rows.length > 0
     $("table").hidden = !rows.length
     return rows.length
@@ -264,7 +313,7 @@ function start(lab) {
     drawMap()
     drawInspector()
     drawLedger()
-    $("#batch span").textContent = state.late ? "Replay batch" : "Load late batch"
+    $("#batch span").textContent = state.late ? t("Replay batch", "重新导入") : t("Load late batch", "导入迟到数据")
     $("#batch use").setAttribute("href", state.late ? "#replay-icon" : "#add")
   }
 
@@ -274,9 +323,10 @@ function start(lab) {
     const origin = row.fix.field === "origin" ? row.fix.value : row.origin
     markers.get(origin).classList.add("changed")
     const place = station(origin)
-    $("#hint").textContent = tripLabel(row) + (row.corrected ? " flagged." : " corrected.") +
-      " " + place.name + " now has " + tripCount(place.accepted) + ". " +
-      state.totals.accepted + " trips count in total."
+    $("#hint").textContent = t(
+      `${tripLabel(row)} ${row.corrected ? "flagged" : "corrected"}. ${place.name} now has ${tripCount(place.accepted)}. ${state.totals.accepted} trips count in total.`,
+      `行程 ${row.trip} ${row.corrected ? "已恢复为待核查" : "已修正"}。${dockName(origin)}出发 ${place.accepted} 趟，所有站点共计 ${state.totals.accepted} 趟。`
+    )
     focusPanel()
   }
 
@@ -290,11 +340,16 @@ function start(lab) {
         reviewId = next.id
         dock = null
       }
-      $("#hint").textContent = "Loaded " + incoming.length + " late rows. " +
-        (state.totals.accepted - old.totals.accepted) + " more trips count. Replay the batch to check for duplicates."
+      const added = state.totals.accepted - old.totals.accepted
+      $("#hint").textContent = t(
+        `Loaded ${incoming.length} late rows. ${added} more trips count. Replay the batch to check for duplicates.`,
+        `已导入 ${incoming.length} 条迟到记录，新增 ${added} 趟行程。再导入一次，看看会不会重复计数。`
+      )
     } else {
-      $("#hint").textContent = "Replayed both files. " + old.totals.accepted + " counted trips before, " +
-        state.totals.accepted + " after. " + state.totals.rows + " source rows."
+      $("#hint").textContent = t(
+        `Replayed both files. ${old.totals.accepted} counted trips before, ${state.totals.accepted} after. ${state.totals.rows} source rows.`,
+        `已重新导入两个文件。导入前计入 ${old.totals.accepted} 趟，导入后计入 ${state.totals.accepted} 趟。共有 ${state.totals.rows} 条原始记录。`
+      )
     }
     update()
   }
@@ -303,8 +358,10 @@ function start(lab) {
     reviewId = state.rows.find(isFlagged).id
     dock = null
     filter = "all"
-    $("#hint").textContent = "Only " + state.totals.accepted + " of " + state.totals.rows +
-      " sample rows count as trips. Fix a flagged row or load the late batch."
+    $("#hint").textContent = t(
+      `Only ${state.totals.accepted} of ${state.totals.rows} sample rows count as trips. Fix a flagged row or load the late batch.`,
+      `${state.totals.rows} 条示例记录中，只有 ${state.totals.accepted} 趟计入统计。试试修正一条待核查记录，或导入迟到数据。`
+    )
     update()
   }
 
@@ -312,11 +369,11 @@ function start(lab) {
   $("#reset").onclick = () => {
     state = lab.reset()
     showOriginal()
-    announce("Reset to the original sample.")
+    announce(t("Reset to the original sample.", "已恢复原始示例。"))
   }
   $("#export").onclick = () => {
     download("rowsignal-audit.csv", lab.csv(), "text/csv;charset=utf-8")
-    announce("Exported all " + state.totals.rows + " source rows.")
+    announce(t(`Exported all ${state.totals.rows} source rows.`, `已导出全部 ${state.totals.rows} 条原始记录。`))
   }
   $("#save-db").onclick = () => download("rowsignal.sqlite", lab.database(), "application/vnd.sqlite3")
   $("#sql-dialog code").textContent = lab.sql
@@ -326,7 +383,8 @@ function start(lab) {
   for (const node of document.querySelectorAll("[data-filter]")) {
     node.onclick = () => {
       filter = node.dataset.filter
-      announce(drawLedger() + " source rows shown.")
+      const count = drawLedger()
+      announce(t(`${count} source rows shown.`, `已显示 ${count} 条原始记录。`))
     }
   }
   showOriginal()
@@ -338,7 +396,9 @@ try {
   const { openLab } = await import("./lab.js")
   start(await openLab())
 } catch {
-  $("#hint").textContent = "The sample could not open."
+  $("#hint").textContent = t("The sample could not open.", "无法打开示例数据。")
   $("#error").hidden = false
-  $("#error").textContent = "Check your connection and reload in a browser with WebAssembly enabled."
+  $("#error").textContent = t("Check your connection and reload in a browser with WebAssembly enabled.",
+    "请检查网络连接，确认浏览器已启用 WebAssembly，然后刷新页面。")
 }
+document.querySelector("main").dataset.demoReady = ""

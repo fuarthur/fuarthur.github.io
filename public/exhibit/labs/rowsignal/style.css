@@ -198,7 +198,7 @@ h3 { font-size: 1.18rem; font-weight: 700; line-height: 1.3; letter-spacing: -.0
 #filters button { border-radius: 8px; padding: 7px 12px; font-size: .9rem; min-height: 38px }
 #filters button[aria-pressed=true] { background: var(--ink); color: white }
 #filters button:not([aria-pressed=true]):hover { background: #e1efec }
-#filters span { font-weight: 520; opacity: .85 }
+#filters span[id] { font-weight: 520; opacity: .85 }
 #export { margin-left: auto; font-size: .9rem; min-height: 38px; padding: 7px 13px }
 .ledger-paper { overflow: hidden; background: white; border-radius: 13px; border: 1px solid var(--edge) }
 table { border-collapse: collapse; width: 100%; text-align: left; font-size: .91rem }
@@ -298,6 +298,8 @@ pre { max-height: 55dvh; overflow: auto; margin: 18px 0 0 }
   .stop + .stop { grid-area: end }
   .stop::before { content: "From "; display: block; font-size: .8rem; color: var(--muted) }
   .stop + .stop::before { content: "To " }
+  :lang(zh).stop::before { content: "出发" }
+  :lang(zh).stop + .stop::before { content: "到达" }
   .file { grid-area: file; max-width: none }
   .status { grid-area: status }
   .chevron { grid-area: chevron; justify-self: end }
@@ -346,7 +348,7 @@ pre { max-height: 55dvh; overflow: auto; margin: 18px 0 0 }
   .source svg, #sql svg { display: none }
   .actions { gap: 7px }
   #filters button { flex: 1 1 45%; justify-content: flex-start; padding-inline: 10px; font-size: .86rem }
-  #filters button span { margin-left: auto }
+  #filters button span[id] { margin-left: auto }
   td.stop { font-size: .82rem }
   .file { font-size: .76rem }
   .row-ref, .file-link { font-size: .8rem }

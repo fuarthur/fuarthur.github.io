@@ -38,7 +38,7 @@ function save(state, version) {
 function resume({ generation, copies }) {
     return connected(generation, combine(copies.Mira, copies.Sol));
 }
-function example(state) {
+function example(state, drafts) {
     const source = moonNotes[0];
     if (!source || state.paused || state.copies.Mira.some(r => r.note === source.id && r.id !== source.id)) {
         return state;
@@ -46,11 +46,11 @@ function example(state) {
     const draft = { ...source, parents: [source.id] };
     const mira = save({ ...state, paused: true }, {
         ...draft, id: crypto.randomUUID(), author: "Mira",
-        text: "I’ll hold a tennis ball at arm’s length and turn slowly."
+        text: drafts?.Mira ?? "I’ll hold a tennis ball at arm’s length and turn slowly."
     });
     const both = save(mira, {
         ...draft, id: crypto.randomUUID(), author: "Sol",
-        text: "Let’s keep the lamp still and sketch the bright part of the ball at each turn."
+        text: drafts?.Sol ?? "Let’s keep the lamp still and sketch the bright part of the ball at each turn."
     });
     return resume(both);
 }
@@ -61,7 +61,7 @@ export function transition(state, generation, action) {
         case "save": return save(state, action.version);
         case "pause": return state.paused ? state : { ...state, paused: true };
         case "resume": return state.paused ? resume(state) : state;
-        case "example": return example(state);
+        case "example": return example(state, action.drafts);
         case "reset": return connected(crypto.randomUUID(), moonNotes);
     }
 }

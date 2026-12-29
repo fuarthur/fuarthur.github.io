@@ -6,18 +6,9 @@
   <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbfbf8">
-  <meta name="description" content="Write in the margins of a Moon lesson. Pause sync, edit a note as two readers and bring both versions back together in your browser.">
-  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Write in the margins of a Moon lesson. Pause sync, edit a note as two readers and bring both versions back together in your browser." data-zh-content="给月相短文做批注。暂停同步，分别以两位读者的身份修改同一条笔记，再在浏览器里合并两个版本。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-  <title>PairMargin · Reading demo</title>
-
-
-
-
-
-
-
-
+  <title data-zh="PairMargin · 共享阅读笔记">PairMargin · Reading demo</title>
   <link rel="icon" href="./mark.svg">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./demo.css">
@@ -26,20 +17,20 @@
 <body>
   <header>
     <div class="brand"><img src="./mark.svg" alt="" width="32" height="32">PairMargin</div>
-    <span class="locality">Notes stay in this browser</span>
+    <span class="locality" data-zh="笔记仅保存在此浏览器中">Notes stay in this browser</span>
     <button id="reset" disabled>
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2 3v6h6M2 9a8 8 0 1 1 3 7"/>
-      </svg>Reset demo
+      </svg><span data-zh="重置演示">Reset demo</span>
     </button>
   </header>
   <main>
     <noscript>Enable JavaScript to try this notebook in your browser.</noscript>
-    <p id="temporary" role="status" hidden>Browser storage is unavailable. Try both readers in this tab. Reloading clears these edits.</p>
+    <p id="temporary" role="status" hidden data-zh="浏览器存储不可用。请在本标签页内切换读者，刷新后修改会丢失。">Browser storage is unavailable. Try both readers in this tab. Reloading clears these edits.</p>
     <p id="notice" role="status" hidden></p>
     <div class="cover">
-      <h1>Why the Moon<br>changes shape</h1>
-      <svg class="moon" role="img" aria-label="The waxing Moon, from a crescent to a full disk as seen in the northern hemisphere." viewBox="0 0 500 200">
+      <h1><span data-zh="月亮为何">Why the Moon</span><br><span data-zh="有圆缺？">changes shape</span></h1>
+      <svg class="moon" role="img" aria-label="The waxing Moon, from a crescent to a full disk as seen in the northern hemisphere." data-zh-label="在北半球看到的月亮，从一弯月牙逐渐变圆，直到满月。" viewBox="0 0 500 200">
         <defs>
           <radialGradient id="night" cx="88%" cy="30%" r="90%">
             <stop stop-color="#40467b"/><stop offset="1" stop-color="#262d5d"/>
@@ -80,9 +71,9 @@
           <use href="#craters"/><use href="#craters" transform="rotate(193) scale(.85)"/>
         </g>
         <g fill="#edf0ff" font-size="14" text-anchor="middle">
-          <text x="85" y="176">Waxing crescent</text>
-          <text x="238" y="154">First quarter</text>
-          <text x="396" y="144">Full Moon</text>
+          <text x="85" y="176" data-zh="眉月">Waxing crescent</text>
+          <text x="238" y="154" data-zh="上弦月">First quarter</text>
+          <text x="396" y="144" data-zh="满月">Full Moon</text>
         </g>
       </svg>
     </div>
@@ -99,88 +90,88 @@
         <circle class="outcome" stroke="#4a5286" fill="#edecfb" cx="77" cy="24" r="5"/>
       </svg>
       <div aria-live="polite" aria-atomic="true">
-        <h2 id="prompt">One note, two readers</h2>
-        <p id="hint">Replay two offline edits in this browser, then merge Mira’s and Sol’s ideas.</p>
+        <h2 id="prompt" data-zh="一条笔记，两位读者">One note, two readers</h2>
+        <p id="hint" data-zh="看看 Mira 和 Sol 离线时各自改了什么，再把两人的想法合到一起。">Replay two offline edits in this browser, then merge Mira’s and Sol’s ideas.</p>
       </div>
-      <button class="primary" id="next" disabled>Try a conflict</button>
+      <button class="primary" id="next" disabled data-zh="模拟冲突">Try a conflict</button>
     </div>
     <div class="meta">
-      <div class="readers" role="group" aria-label="Choose a reader">
-        <span>Reading as</span>
+      <div class="readers" role="group" aria-label="Choose a reader" data-zh-label="选择读者">
+        <span data-zh="当前读者">Reading as</span>
         <button data-author="Mira" aria-pressed="false" disabled>Mira</button>
         <button data-author="Sol" aria-pressed="false" disabled>Sol</button>
       </div>
-      <button id="switch-sync" disabled>Pause sync</button>
+      <button id="switch-sync" disabled data-zh="暂停同步">Pause sync</button>
       <a href="#passage" id="count"></a>
     </div>
     <div id="passage">
-      <section aria-label="Paragraph 1">
+      <section aria-label="Paragraph 1" data-zh-label="第 1 段">
         <div class="copy">
-          <h2>Borrowed light</h2>
-          <p>Look up on a clear evening. A sliver of the Moon might be bright enough to catch your eye. Where did the rest go? The Moon is still round. <mark>The Sun lights up half of it</mark>, just as it lights up half of Earth.</p>
+          <h2 data-zh="借来的光">Borrowed light</h2>
+          <p><span data-zh="傍晚，抬头望向晴朗的夜空，你也许只看见一弯明亮的月牙。月亮的其余部分去哪儿了？其实月亮一直是个球体。">Look up on a clear evening. A sliver of the Moon might be bright enough to catch your eye. Where did the rest go? The Moon is still round. </span><mark data-zh="太阳照亮了月球的一半">The Sun lights up half of it</mark><span data-zh="，就像它也只照亮地球的一半。">, just as it lights up half of Earth.</span></p>
         </div>
-        <aside aria-label="Notes for paragraph 1"></aside>
+        <aside aria-label="Notes for paragraph 1" data-zh-label="第 1 段的笔记"></aside>
       </section>
-      <section aria-label="Paragraph 2">
+      <section aria-label="Paragraph 2" data-zh-label="第 2 段">
         <div class="copy">
-          <h2>A change of angle</h2>
-          <p>As the Moon travels around Earth, <mark>we see different amounts of its sunlit half</mark>. Near new moon, the bright side faces away from us. About two weeks later, the bright side faces us. That is a full moon.</p>
+          <h2 data-zh="换个角度看月亮">A change of angle</h2>
+          <p><span data-zh="月球绕地球运行时，">As the Moon travels around Earth, </span><mark data-zh="我们能看到的亮面有时多，有时少">we see different amounts of its sunlit half</mark><span data-zh="。新月前后，亮面背对着我们。大约两周后，亮面朝向我们，这时就是满月。">. Near new moon, the bright side faces away from us. About two weeks later, the bright side faces us. That is a full moon.</span></p>
         </div>
-        <aside aria-label="Notes for paragraph 2"></aside>
+        <aside aria-label="Notes for paragraph 2" data-zh-label="第 2 段的笔记"></aside>
       </section>
-      <section aria-label="Paragraph 3">
+      <section aria-label="Paragraph 3" data-zh-label="第 3 段">
         <div class="copy">
-          <h2>Why call it a quarter?</h2>
-          <p>At first quarter, half the disk we see looks bright. The word “quarter” describes <mark>how far the Moon has traveled through its cycle</mark> since new moon. The whole cycle takes about 29½ days.</p>
+          <h2 data-zh="四分之一从哪来？">Why call it a quarter?</h2>
+          <p><span data-zh="上弦月时，月面看起来亮了一半，可它的英文名中却有「四分之一」。这个分数指的是">At first quarter, half the disk we see looks bright. The word “quarter” describes </span><mark data-zh="从新月到上弦月所用的时间占整个月相周期的比例">how far the Moon has traveled through its cycle</mark><span data-zh="。一个完整的月相周期约为 29 天半。"> since new moon. The whole cycle takes about 29½ days.</span></p>
         </div>
-        <aside aria-label="Notes for paragraph 3"></aside>
+        <aside aria-label="Notes for paragraph 3" data-zh-label="第 3 段的笔记"></aside>
       </section>
-      <section aria-label="Paragraph 4">
+      <section aria-label="Paragraph 4" data-zh-label="第 4 段">
         <div class="copy">
-          <h2>A shadow is different</h2>
-          <p>During a lunar eclipse, Earth blocks sunlight on its way to the Moon. Why doesn’t that happen at every full moon? The Moon’s orbit is tilted, so <mark>it usually passes above or below Earth’s shadow</mark>.</p>
+          <h2 data-zh="月食是另一回事">A shadow is different</h2>
+          <p><span data-zh="发生月食时，地球挡住了照向月球的阳光。为什么不是每次满月都有月食呢？因为月球轨道有一定倾角，">During a lunar eclipse, Earth blocks sunlight on its way to the Moon. Why doesn’t that happen at every full moon? The Moon’s orbit is tilted, so </span><mark data-zh="月亮通常从地球影子的上方或下方经过">it usually passes above or below Earth’s shadow</mark><span data-zh="。">.</span></p>
         </div>
-        <aside aria-label="Notes for paragraph 4"></aside>
+        <aside aria-label="Notes for paragraph 4" data-zh-label="第 4 段的笔记"></aside>
       </section>
     </div>
     <footer>
-      <p>Both readers use this browser. Use fictional notes. Your edits stay on this device.</p>
-      <button id="guide">How it works</button>
+      <p data-zh="两位读者共用此浏览器，修改只保存在本机。请用虚构内容试写。">Both readers use this browser. Use fictional notes. Your edits stay on this device.</p>
+      <button id="guide" data-zh="操作说明">How it works</button>
     </footer>
   </main>
   <dialog id="help" aria-labelledby="help-title">
-    <form method="dialog"><button aria-label="Close" class="close">×</button></form>
-    <h2 id="help-title">Try your own conflict</h2>
+    <form method="dialog"><button aria-label="Close" data-zh-label="关闭" class="close">×</button></form>
+    <h2 id="help-title" data-zh="试试编辑冲突">Try your own conflict</h2>
     <ol>
-      <li>Pause sync. Both readers now have separate copies.</li>
-      <li>Edit a note beside a paragraph as Mira. Select Sol and edit the same note.</li>
-      <li>Resume sync. Resolve the two versions and open History to see both originals.</li>
+      <li data-zh="点击「暂停同步」，两位读者就各有一份独立的笔记了。">Pause sync. Both readers now have separate copies.</li>
+      <li data-zh="以 Mira 的身份修改一条笔记。切换到 Sol，再改同一条笔记。">Edit a note beside a paragraph as Mira. Select Sol and edit the same note.</li>
+      <li data-zh="点击「恢复同步」，合并两个版本。打开「历史记录」就能看到两份原稿。">Resume sync. Resolve the two versions and open History to see both originals.</li>
     </ol>
     <a class="primary" id="other-tab" target="_blank" rel="noopener"></a>
-    <p id="scope-help">Each reader has a copy in this browser profile. Opening the link on another device starts a separate notebook.</p>
-    <p class="fine">Both readers work within this browser. Edits stay on this device.</p>
+    <p id="scope-help" data-zh="两位读者要使用同一份浏览器配置。换台设备打开链接，看到的会是另一本笔记。">Each reader has a copy in this browser profile. Opening the link on another device starts a separate notebook.</p>
+    <p class="fine" data-zh="两位读者共用此浏览器，修改只保存在本机。">Both readers work within this browser. Edits stay on this device.</p>
   </dialog>
   <dialog id="confirm" aria-labelledby="reset-title" aria-describedby="warning">
-    <h2 id="reset-title">Reset both copies?</h2>
-    <p id="warning">This erases the demo notes and history for Mira and Sol in this browser, including other tabs. It restores the two original sample notes.</p>
+    <h2 id="reset-title" data-zh="要重置两份笔记吗？">Reset both copies?</h2>
+    <p id="warning" data-zh="这会清除 Mira 和 Sol 在此浏览器中的笔记和历史记录，包括其他标签页中的修改。重置后只保留最初的两条示例笔记。">This erases the demo notes and history for Mira and Sol in this browser, including other tabs. It restores the two original sample notes.</p>
     <div class="actions">
-      <button id="keep" autofocus>Keep notes</button>
-      <button id="restore" class="primary">Reset both copies</button>
+      <button id="keep" autofocus data-zh="保留笔记">Keep notes</button>
+      <button id="restore" class="primary" data-zh="重置两份笔记">Reset both copies</button>
     </div>
   </dialog>
   <dialog id="editor" aria-labelledby="edit-title">
     <form id="edit-form">
       <h2 id="edit-title" tabindex="-1"></h2>
       <p class="source"></p>
-      <p id="changed" role="status" hidden>Another version arrived. Saving will keep both versions for review.</p>
+      <p id="changed" role="status" hidden data-zh="收到新版本。保存后会保留两个版本，供你对照。">Another version arrived. Saving will keep both versions for review.</p>
       <div id="versions"></div>
-      <label for="draft" id="draft-label">Your note</label>
+      <label for="draft" id="draft-label" data-zh="你的笔记">Your note</label>
       <textarea id="draft" rows="4" required autofocus></textarea>
       <output id="remaining" for="draft"></output>
       <p role="alert" id="edit-error" hidden></p>
       <div class="actions">
-        <button id="cancel" type="button">Cancel</button>
-        <button class="primary" id="save">Save note</button>
+        <button id="cancel" type="button" data-zh="取消">Cancel</button>
+        <button class="primary" id="save" data-zh="保存笔记">Save note</button>
       </div>
     </form>
   </dialog>

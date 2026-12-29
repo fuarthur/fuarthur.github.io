@@ -1,10 +1,13 @@
+import { t } from '../locale.js'
+
 const pixelLimit = 1_048_576
 const edgeLimit = 2_048
 const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10]
 
 function validateSize(width, height) {
   if (!width || !height || width > edgeLimit || height > edgeLimit || width * height > pixelLimit) {
-    throw new Error('Choose a smaller image, up to 2,048 pixels per side and 1,048,576 pixels in total.')
+    throw new Error(t('Choose a smaller image, up to 2,048 pixels per side and 1,048,576 pixels in total.',
+      '请选择小一点的图片。每边最多 2,048 像素，总计最多 1,048,576 像素。'))
   }
 }
 
@@ -14,7 +17,7 @@ function checkImage(bytes) {
     validateSize(view.getUint32(16), view.getUint32(20))
     for (let i = 8; i + 12 <= bytes.length; i += 12 + view.getUint32(i)) {
       const chunk = view.getUint32(i + 4)
-      if (chunk === 0x6163544c) throw new Error('Animated PNGs are unsupported. Open a still image instead.')
+      if (chunk === 0x6163544c) throw new Error(t('Animated PNGs are unsupported. Open a still image instead.', '暂不支持动态 PNG，请打开静态图片。'))
       if (chunk === 0x49444154) return 'image/png'
     }
   } else if (bytes[0] === 255 && bytes[1] === 216) {
@@ -31,14 +34,14 @@ function checkImage(bytes) {
       i += length
     }
   }
-  throw new Error('Choose a valid still PNG, JPEG or .tp file.')
+  throw new Error(t('Choose a valid still PNG, JPEG or .tp file.', '请选择有效的静态 PNG、JPEG 或 .tp 文件。'))
 }
 
 async function pixels(image) {
   try {
     await image.decode()
   } catch {
-    throw new Error('The browser could not read that image. Try a different PNG or JPEG.')
+    throw new Error(t('The browser could not read that image. Try a different PNG or JPEG.', '浏览器无法读取这张图片。请换一张 PNG 或 JPEG 图片。'))
   }
   const width = image.naturalWidth
   const height = image.naturalHeight
@@ -52,7 +55,7 @@ async function pixels(image) {
 }
 
 export async function fromFile(file, codec) {
-  if (file.size > 5 * 1024 * 1024) throw new Error('Choose a file up to 5 MiB.')
+  if (file.size > 5 * 1024 * 1024) throw new Error(t('Choose a file up to 5 MiB.', '请选择不超过 5 MiB 的文件。'))
   const bytes = new Uint8Array(await file.arrayBuffer())
   if (/\.tp$/i.test(file.name)) {
     const archive = codec.decode(bytes)

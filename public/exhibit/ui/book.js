@@ -107,7 +107,6 @@ export function project(root, ctx) {
     copy = p[lang]
   const index = projects.indexOf(p)
   const label = t('Play demo', '体验演示')
-  const opening = lang === 'zh' && !p.local ? ' · 英文界面，中文引导' : ''
   const type = p.local ? t('Interactive example', '互动实验') : t('AI-assisted project', 'AI 辅助开发')
   const earned = book.earned.has(p.id)
   const complete = book.found.size === projects.length
@@ -140,7 +139,7 @@ export function project(root, ctx) {
      </a>
      <figcaption><span class="nudge">${t('Try this', '试一试')}</span>${copy.try}</figcaption>
     </figure>
-    <p class="scope"><b>${type}${opening}</b> <span>${copy.limit}</span></p>
+    <p class="scope"><b>${type}</b> <span>${copy.limit}</span></p>
    </div>
    <nav class="passage" aria-label="${t('More projects', '更多项目')}">
     <div class="pager">

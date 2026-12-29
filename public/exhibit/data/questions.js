@@ -8,7 +8,7 @@ export default {
       "explain": "Shortening the retry pause cut the recorded request from about 291 ms to 93 ms."
     },
     "zh": {
-      "guide": "点「Shorter wait」。在「Compare recordings」里选「Slow hold」作为参照，查看「Request」一行。",
+      "guide": "点「缩短等待」。在「对比请求」里选「预约缓慢」作为参照，查看「请求」一行。",
       "question": "整个请求快了多少？",
       "choices": ["93 毫秒", "198 毫秒", "240 毫秒"],
       "explain": "两次录制中，重试前等得更短的那次只用了约 93 毫秒，原先用了约 291 毫秒。"
@@ -23,10 +23,10 @@ export default {
       "explain": "Fixing the dock code puts R105 back on the Library list with Main Quad as its destination."
     },
     "zh": {
-      "guide": "点「Reset」，再为 R105 点「Apply correction」。在地图上点「Library」，找到 08:24 出发的那一趟。",
+      "guide": "点「重置」，再为 R105 点「应用修正」。在地图上点「图书馆」，找到 08:24 出发的那一趟。",
       "question": "这趟骑行的终点是哪里？",
-      "choices": ["Rec Center", "Engineering", "Main Quad"],
-      "explain": "修正车桩编号后，图书馆的出发记录里就能查到去 Main Quad 的 R105。"
+      "choices": ["体育中心", "工程楼", "中心广场"],
+      "explain": "修正站点编号后，图书馆的出发记录里就能查到前往中心广场的 R105。"
     }
   },
   "tilepress": {
@@ -38,7 +38,7 @@ export default {
       "explain": "The file keeps all the noisy pixels and adds 640 one-byte tile tags plus a 12-byte header."
     },
     "zh": {
-      "guide": "点「Reset」，再点「Noise」。保持默认的 16 像素分块，对比编码前后的字节数。",
+      "guide": "点「重置」，再点「噪点图」。保持默认的 16 像素分块，对比编码前后的字节数。",
       "question": "编码后比原始像素多了多少字节？",
       "choices": ["652 字节", "640 字节", "12 字节"],
       "explain": "噪点图的像素全部原样保存，另加 640 个单字节分块标记和 12 字节的文件头。"
@@ -53,7 +53,7 @@ export default {
       "explain": "The retry fetched the saved receipt for #006, so Clover kept the same spot."
     },
     "zh": {
-      "guide": "在初始队列里，先点「Simulate a lost reply」，再点「Retry the same request」，看看 Clover 的回执。",
+      "guide": "在初始队列里，先点「模拟丢失回执」，再点「重发同一请求」，看看 Clover 的回执。",
       "question": "重试后，Clover 手里是哪张票？",
       "choices": ["#005", "#007", "#006"],
       "explain": "重试取回的是已保存的 #006 回执，Clover 的排队位置没变。"
@@ -68,10 +68,10 @@ export default {
       "explain": "Repeat predicted 1,261 clicks that day, while Half each predicted 22,711."
     },
     "zh": {
-      "guide": "点「Reset」。查看 FFF 2013B 第 233 天，依次试试「Half each」和「Repeat」。",
+      "guide": "点「重置」。查看 FFF 2013B 第 233 天，依次试试「各占一半」和「沿用上周」。",
       "question": "哪个预测更接近实际的 821 次点击？",
-      "choices": ["Repeat", "Half each", "一样接近"],
-      "explain": "当天「Repeat」预测了 1,261 次点击，「Half each」预测了 22,711 次。"
+      "choices": ["沿用上周", "各占一半", "一样接近"],
+      "explain": "当天「沿用上周」预测了 1,261 次点击，「各占一半」预测了 22,711 次。"
     }
   },
   "pairmargin": {
@@ -83,9 +83,9 @@ export default {
       "explain": "Merging keeps both earlier versions in History so either reader can revisit them."
     },
     "zh": {
-      "guide": "在笔记本下方点「How it works」，看看最后一步怎么合并修改。",
+      "guide": "在笔记本下方点「操作说明」，看看最后一步怎么合并修改。",
       "question": "合并后去哪里找两位读者的原稿？",
-      "choices": ["回收站 Trash", "历史记录 History", "下载 Downloads"],
+      "choices": ["回收站", "历史记录", "下载"],
       "explain": "两份原稿都留在历史记录里，读者随时可以回看。"
     }
   },

@@ -32,7 +32,8 @@ export const artFor = (id) => '/exhibit/art/' + id + '.webp'
 export function destination(id, lang) {
   const project = byId(id)
   if (!project) throw new TypeError('Unknown project')
-  return project.local ? '/exhibit/play/' + id + '/?lang=' + (lang === 'zh' ? 'zh' : 'en') : '/exhibit/labs/' + id + '/'
+  const section = project.local ? 'play' : 'labs'
+  return `/exhibit/${section}/${id}/?lang=${lang === 'zh' ? 'zh' : 'en'}`
 }
 
 export function nextAt(stop, found) {

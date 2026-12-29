@@ -9,6 +9,7 @@ header button, .source-link, .locality {
 }
 header button, .source-link { font-weight: 600; color: var(--blue); text-decoration: none; }
 .cover { border-radius: 18px 18px 0 0; }
+html:lang(zh) h1 { line-height: 1.18; letter-spacing: 0; }
 .example {
   display: grid;
   grid-template-columns: 68px 1fr auto;

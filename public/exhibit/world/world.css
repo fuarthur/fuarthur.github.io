@@ -275,6 +275,11 @@
   }
   .world:not(.world-stacked) .world-secret[data-secret="flight"] { width: 68px; }
 }
+@media (min-width: 560px) and (max-height: 310px) {
+  .world-hello { display: none; }
+  .world-intro { margin-block: 6px 12px; }
+  .world-intro span:last-child { display: none; }
+}
 @media (max-width: 559px) and (max-height: 479px) {
   .world-scroll {
     inset: var(--bar, 54px) 0 var(--foot, 50px);

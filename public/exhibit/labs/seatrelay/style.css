@@ -13,7 +13,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body, h1, h2, p, ul, ol { margin: 0; }
-h1, h2, strong, p, li { overflow-wrap: anywhere; }
+h1, h2, strong, p, li, #feedback, #warning { overflow-wrap: anywhere; }
 button, input, select { color: inherit; font: inherit; min-height: 44px; border-radius: 9px; }
 button, select { cursor: pointer; }
 button {
@@ -47,11 +47,12 @@ header { background: white; border-bottom: 1px solid var(--border); }
 .brand { gap: .5rem; font-size: 1.375rem; font-weight: 800; letter-spacing: -.045em; }
 .tagline { border-left: 1px solid var(--border); padding-left: 1rem; color: var(--muted); }
 #refresh, #reset { margin-left: auto; }
-#new span { font-size: 1.3rem; line-height: 1; }
+#new [aria-hidden] { font-size: 1.3rem; line-height: 1; }
 main { padding: clamp(1.4rem, 2.4vw, 2rem) 0; }
 .title { gap: 1rem; justify-content: space-between; margin-bottom: 1.35rem; }
 h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; line-height: 1.13; }
 h2 { font-size: 1.35rem; letter-spacing: -.03em; line-height: 1.25; }
+:lang(zh) :is(h1, h2) { letter-spacing: normal; }
 #picker { max-width: 36%; min-width: 150px; text-overflow: ellipsis; }
 #feedback:not(:empty), #warning:not(:empty), #retry { margin-bottom: 1.25rem; }
 #feedback, #warning { color: var(--teal); font-weight: 600; }
@@ -196,7 +197,7 @@ dialog label, dialog p { margin-top: 1rem; }
   .brand svg { width: 28px; }
   .title { align-items: start; flex-direction: column; margin-bottom: 1.2rem; }
   #new, #refresh, #reset { padding-inline: .6rem; font-size: .85rem; }
-  #new span, #refresh svg, #reset svg { display: none; }
+  #new [aria-hidden], #refresh svg, #reset svg { display: none; }
   #picker { max-width: 100%; }
   #board { grid-template-columns: 1fr; gap: 1.3rem; }
   .availability h2 { font-size: 1.35rem; }

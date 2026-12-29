@@ -1,4 +1,14 @@
-import { currentNotes, isParagraph, maxLength } from "./model.js";
+import { t, zh } from "../locale.js";
+import { currentNotes, isParagraph, maxLength, moonNotes } from "./model.js";
+const sampleNotes = [
+    "用一盏灯和一个网球来模拟月相怎么样？灯就代表太阳。",
+    "一个周期的四分之一大约是一周。下周二我们可以再看看月亮。"
+];
+function noteText(version) {
+    if (!zh) return version.text;
+    const sample = moonNotes.findIndex(note => note.id === version.id && note.text === version.text);
+    return sampleNotes[sample] ?? version.text;
+}
 export function element(selector) {
     const item = document.querySelector(selector);
     if (!item)
@@ -26,7 +36,10 @@ export function attachNotebook(reader, onSave) {
         changed.hidden = true;
         for (const button of editor.querySelectorAll("#versions button"))
             button.disabled = true;
-        errorText.textContent = "This notebook was reset in another tab. Copy your draft before closing it.";
+        errorText.textContent = t(
+            "This notebook was reset in another tab. Copy your draft before closing it.",
+            "笔记本已在另一个标签页中重置。关闭前请先复制草稿。"
+        );
         errorText.hidden = false;
         updateDraft();
     }
@@ -41,34 +54,37 @@ export function attachNotebook(reader, onSave) {
         if (!first)
             return note;
         const split = heads.length > 1;
-        note.setAttribute("aria-label", split ? "Note with competing versions" : `${first.author}’s note`);
+        note.setAttribute("aria-label", split
+            ? t("Note with competing versions", "有多个版本的笔记")
+            : t(`${first.author}’s note`, `${first.author} 的笔记`));
         note.dataset.note = first.note;
         note.tabIndex = -1;
         if (split) {
             note.className = "split";
-            note.append(make("strong", `${heads.length} versions to review`));
+            note.append(make("strong", t(`${heads.length} versions to review`, `有 ${heads.length} 个版本待确认`)));
         }
         else {
             note.dataset.author = first.author;
         }
         for (const version of heads) {
             const card = make("div", "", "version");
-            card.append(attribution(version), make("p", version.text));
+            card.append(attribution(version), make("p", noteText(version)));
             note.append(card);
         }
         const actions = make("div", "", "note-actions");
-        const edit = make("button", split ? "Resolve" : "Edit");
+        const edit = make("button", split ? t("Resolve", "处理冲突") : t("Edit", "编辑"));
         edit.onclick = () => editNote(first.paragraph, heads);
         actions.append(edit);
         const earlier = history.filter(v => v.note === first.note && !heads.includes(v));
         if (earlier.length) {
             const archive = make("details");
-            archive.append(make("summary", `History (${earlier.length})`));
+            archive.append(make("summary", t(`History (${earlier.length})`, `历史记录（${earlier.length}）`)));
             for (const version of earlier.reverse()) {
                 const by = attribution(version);
-                const kind = !version.parents.length ? "Original" : version.parents.length > 1 ? "Merged" : "Edit";
+                const kind = !version.parents.length ? t("Original", "原稿")
+                    : version.parents.length > 1 ? t("Merged", "已合并") : t("Edit", "编辑");
                 by.append(make("span", kind, "kind"));
-                archive.append(by, make("p", version.text));
+                archive.append(by, make("p", noteText(version)));
             }
             actions.append(archive);
         }
@@ -86,9 +102,9 @@ export function attachNotebook(reader, onSave) {
         }
         const count = element("#count");
         const conflicts = [...notes.values()].filter(heads => heads.length > 1);
-        count.textContent = `${notes.size} ${notes.size === 1 ? "note" : "notes"}`;
+        count.textContent = t(`${notes.size} ${notes.size === 1 ? "note" : "notes"}`, `${notes.size} 条笔记`);
         if (conflicts.length)
-            count.textContent += ` · ${conflicts.length} to resolve`;
+            count.textContent += t(` · ${conflicts.length} to resolve`, ` · ${conflicts.length} 条待处理`);
         count.href = conflicts.length ? "#unresolved" : "#passage";
         sections.forEach((section, index) => {
             const paragraph = index + 1;
@@ -109,8 +125,8 @@ export function attachNotebook(reader, onSave) {
                     continue;
                 aside.append(renderNote(heads, versions));
             }
-            const add = make("button", "Add note", "add");
-            add.setAttribute("aria-label", "Add note");
+            const add = make("button", t("Add note", "添加笔记"), "add");
+            add.setAttribute("aria-label", add.textContent);
             add.onclick = () => editNote(paragraph, []);
             aside.append(add);
         });
@@ -134,16 +150,21 @@ export function attachNotebook(reader, onSave) {
         editing = { paragraph, heads, author };
         invalidated = false;
         changed.hidden = true;
-        element("#edit-title").textContent = split ? "Resolve versions" : parent ? "Edit note" : "Add note";
+        element("#edit-title").textContent = split ? t("Resolve versions", "处理版本冲突")
+            : parent ? t("Edit note", "编辑笔记") : t("Add note", "添加笔记");
         const section = sections.item(paragraph - 1);
-        element(".source").textContent = `${author} · Paragraph ${paragraph} · ${section.querySelector("h2")?.textContent}`;
+        const paragraphLabel = t(`Paragraph ${paragraph}`, `第 ${paragraph} 段`);
+        element(".source").textContent = `${author} · ${paragraphLabel} · ${section.querySelector("h2")?.textContent}`;
         const choices = element("#versions");
         choices.replaceChildren();
         if (split) {
-            choices.append(make("p", "Pick one version or write a combined note. All versions stay in history."));
-            const combined = heads.map(version => version.text).join("\n\n");
+            choices.append(make("p", t(
+                "Pick one version or write a combined note. All versions stay in history.",
+                "选择一个版本，或合并成一条笔记。历史记录会保留所有版本。"
+            )));
+            const combined = heads.map(noteText).join("\n\n");
             if (combined.length <= maxLength) {
-                const both = make("button", heads.length === 2 ? "Combine both" : "Combine all");
+                const both = make("button", heads.length === 2 ? t("Combine both", "合并两版") : t("Combine all", "全部合并"));
                 both.type = "button";
                 both.onclick = () => {
                     if (invalidated || draft.readOnly)
@@ -155,28 +176,33 @@ export function attachNotebook(reader, onSave) {
                 choices.append(both);
             }
             else {
-                choices.append(make("p", "These versions together exceed 800 characters. Write a shorter note below."));
+                choices.append(make("p", t(
+                    "These versions together exceed 800 characters. Write a shorter note below.",
+                    "合并后会超过 800 个字符，请在下方精简内容。"
+                )));
             }
             const authors = new Set(heads.map(v => v.author));
             for (const [index, version] of heads.entries()) {
-                const label = authors.size === heads.length ? `Use ${version.author}’s text` : `Use version ${index + 1}`;
+                const label = authors.size === heads.length
+                    ? t(`Use ${version.author}’s text`, `采用 ${version.author} 的版本`)
+                    : t(`Use version ${index + 1}`, `采用第 ${index + 1} 版`);
                 const keep = make("button", label);
                 keep.type = "button";
                 keep.onclick = () => {
                     if (invalidated || draft.readOnly)
                         return;
-                    draft.value = version.text;
+                    draft.value = noteText(version);
                     updateDraft();
                     draft.focus();
                 };
                 const row = make("div");
-                row.append(attribution(version), make("p", version.text), keep);
+                row.append(attribution(version), make("p", noteText(version)), keep);
                 choices.append(row);
             }
         }
-        draft.value = split ? "" : parent?.text ?? "";
-        element("#draft-label").textContent = split ? "Final note" : "Your note";
-        save.textContent = split ? "Save resolution" : "Save note";
+        draft.value = parent && !split ? noteText(parent) : "";
+        element("#draft-label").textContent = split ? t("Final note", "最终笔记") : t("Your note", "你的笔记");
+        save.textContent = split ? t("Save resolution", "保存合并结果") : t("Save note", "保存笔记");
         errorText.hidden = true;
         updateDraft();
         draft.autofocus = !split;
@@ -212,7 +238,10 @@ export function attachNotebook(reader, onSave) {
         catch {
             if (invalidated)
                 return;
-            errorText.textContent = "Cannot save in this browser. Copy your text and check site storage.";
+            errorText.textContent = t(
+                "Cannot save in this browser. Copy your text and check site storage.",
+                "保存失败。请先复制内容，再检查浏览器的存储权限。"
+            );
             errorText.hidden = false;
         }
         finally {

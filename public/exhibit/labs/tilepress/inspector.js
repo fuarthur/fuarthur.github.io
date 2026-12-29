@@ -1,12 +1,28 @@
+import { t } from '../locale.js'
+
 const modes = {
-  solid: { label: 'Solid', color: '#139976', explain: 'One RGBA color fills this entire tile.' },
-  rle: { label: 'Runs', color: '#6745cb', explain: 'Each run uses two bytes for the repeat count and four for the RGBA color.' },
-  delta: { label: 'Delta', color: '#d5741f', explain: 'After the first color, two bytes describe each small change. A larger jump uses FF followed by a new RGBA color.' },
-  raw: { label: 'Raw', color: '#414567', explain: 'Each pixel uses four bytes in red, green, blue and alpha order.' }
+  solid: {
+    label: t('Solid', '纯色'), color: '#139976',
+    explain: t('One RGBA color fills this entire tile.', '整个分块使用同一种 RGBA 颜色。')
+  },
+  rle: {
+    label: t('Runs', '游程'), color: '#6745cb',
+    explain: t('Each run uses two bytes for the repeat count and four for the RGBA color.',
+      '每段连续相同的像素用 2 字节记录重复次数，另用 4 字节记录 RGBA 颜色。')
+  },
+  delta: {
+    label: t('Delta', '差分'), color: '#d5741f',
+    explain: t('After the first color, two bytes describe each small change. A larger jump uses FF followed by a new RGBA color.',
+      '存下第一个颜色后，每次细微变化只用 2 字节记录差值。变化较大时，先写入 FF，再写入新的 RGBA 颜色。')
+  },
+  raw: {
+    label: t('Raw', '原样'), color: '#414567',
+    explain: t('Each pixel uses four bytes in red, green, blue and alpha order.', '每个像素占 4 字节，依次存储红、绿、蓝和透明度。')
+  }
 }
 
 const $ = id => document.getElementById(id)
-const number = n => n.toLocaleString('en-US')
+const number = n => n.toLocaleString(t('en-US', 'zh-CN'))
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n))
 
 function imageCanvas(data) {
@@ -35,14 +51,19 @@ function modeMap(data) {
 function showBytes(data, tile) {
   const hex = n => n.toString(16).padStart(2, '0').toUpperCase()
   const bytes = data.encoded.subarray(tile.offset, tile.offset + Math.min(tile.bytes, 96))
-  $('tile-title').textContent = modes[tile.mode].label + ' at ' + tile.x + ', ' + tile.y
-  $('range').textContent = number(tile.bytes) + ' bytes starting at file offset ' + number(tile.offset) + '.'
+  $('tile-title').textContent = modes[tile.mode].label + t(' at ', '分块 · ') + tile.x + ', ' + tile.y
+  $('range').textContent = t(
+    number(tile.bytes) + ' bytes starting at file offset ' + number(tile.offset) + '.',
+    '从文件偏移量 ' + number(tile.offset) + ' 开始，共 ' + number(tile.bytes) + ' 字节。'
+  )
   $('example').textContent = modes[tile.mode].explain
   const tag = document.createElement('strong')
   tag.textContent = hex(bytes[0])
   $('dump').replaceChildren(tag, ' ' + Array.from(bytes.subarray(1), hex).join(' '))
   if (tile.bytes > bytes.length) $('dump').append(' …')
-  $('dump-title').textContent = tile.bytes > bytes.length ? 'First 96 bytes in hex' : 'Hexadecimal bytes'
+  $('dump-title').textContent = tile.bytes > bytes.length
+    ? t('First 96 bytes in hex', '前 96 字节（十六进制）')
+    : t('Hexadecimal bytes', '十六进制字节')
   $('binary').showModal()
 }
 
@@ -93,26 +114,29 @@ export function makeInspector() {
 
   function select(next, announce = true) {
     index = clamp(next, 0, data.tiles.length - 1)
-    const t = data.tiles[index]
-    $('method').textContent = modes[t.mode].label
-    $('swatch').style.setProperty('--mode', modes[t.mode].color)
-    $('position').textContent = 'x ' + t.x + ' · y ' + t.y + ' · ' + t.width + ' × ' + t.height
-    $('tileSize').textContent = number(t.rawBytes) + ' B → ' + number(t.bytes) + ' B'
+    const tile = data.tiles[index]
+    $('method').textContent = modes[tile.mode].label
+    $('swatch').style.setProperty('--mode', modes[tile.mode].color)
+    $('position').textContent = 'x ' + tile.x + ' · y ' + tile.y + ' · ' + tile.width + ' × ' + tile.height
+    $('tileSize').textContent = number(tile.rawBytes) + ' B → ' + number(tile.bytes) + ' B'
     $('prev').disabled = index === 0
     $('next').disabled = index === data.tiles.length - 1
-    const factor = loupe.width / Math.max(t.width, t.height)
-    const width = Math.round(t.width * factor), height = Math.round(t.height * factor)
+    const factor = loupe.width / Math.max(tile.width, tile.height)
+    const width = Math.round(tile.width * factor), height = Math.round(tile.height * factor)
     magnifier.clearRect(0, 0, loupe.width, loupe.height)
     magnifier.imageSmoothingEnabled = false
-    magnifier.drawImage(image, t.x, t.y, t.width, t.height, (loupe.width - width) / 2, (loupe.height - height) / 2, width, height)
+    magnifier.drawImage(image, tile.x, tile.y, tile.width, tile.height, (loupe.width - width) / 2, (loupe.height - height) / 2, width, height)
     if (announce) {
       center()
-      $('updates').textContent = 'Tile ' + (index + 1) + '. ' + $('method').textContent + '. ' + $('position').textContent + '. ' + $('tileSize').textContent
+      const label = t('Tile ' + (index + 1), '第 ' + (index + 1) + ' 块')
+      $('updates').textContent = [label, $('method').textContent, $('position').textContent, $('tileSize').textContent].join(t('. ', '。'))
     }
     draw()
-    $('instructions').textContent = held ? 'Selection held. Tap again or press Escape to release.'
-      : mapping ? 'Dark shades use more bytes per pixel in each mode.'
-      : 'Point, tap or use arrow keys to inspect a tile.'
+    $('instructions').textContent = held
+      ? t('Selection held. Tap again or press Escape to release.', '已锁定。再点一次或按 Esc 解除锁定。')
+      : mapping
+        ? t('Dark shades use more bytes per pixel in each mode.', '同一模式下，颜色越深，每个像素占用的字节越多。')
+        : t('Point, tap or use arrow keys to inspect a tile.', '悬停、轻点或按方向键查看分块。')
   }
 
   function at(x, y) {
@@ -153,7 +177,7 @@ export function makeInspector() {
     $('modes').replaceChildren()
     for (const [id, mode] of Object.entries(modes)) {
       const indices = []
-      data.tiles.forEach((t, i) => { if (t.mode === id) indices.push(i) })
+      data.tiles.forEach((tile, i) => { if (tile.mode === id) indices.push(i) })
       const button = document.createElement('button')
       const swatch = document.createElement('span')
       swatch.className = 'swatch'
@@ -163,7 +187,7 @@ export function makeInspector() {
       count.textContent = number(indices.length)
       const unit = document.createElement('span')
       unit.className = 'sr'
-      unit.textContent = indices.length === 1 ? ' tile' : ' tiles'
+      unit.textContent = t(indices.length === 1 ? ' tile' : ' tiles', ' 块')
       button.append(swatch, mode.label + ' ', count, unit)
       button.disabled = !indices.length
       button.addEventListener('click', () => {

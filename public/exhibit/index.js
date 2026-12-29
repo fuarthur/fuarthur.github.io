@@ -66,8 +66,8 @@ function restore() {
   const elements = [...document.querySelectorAll('a,button,input,select,summary,[tabindex="0"]')]
   const keyed = entry.focus && elements.find((e) => e.dataset.key === entry.focus)
   const target = keyed || elements[entry.index] || stage
-  if (target.isConnected) target.focus({ preventScroll: true })
   stage.scrollTop = entry.location || 0
+  if (target.isConnected) target.focus()
 }
 
 function go(page, id = null, replace = false) {

@@ -6,16 +6,8 @@
   <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f6fa">
-  <meta name="description" content="Find the delay in a library request. Replay real local OpenTelemetry traces, inspect a retry and compare the result with a shorter wait.">
-  <title>TraceTide | Library hold investigation</title>
-
-
-
-
-
-
-
-
+  <meta name="description" data-zh-content="回放本地 OpenTelemetry 请求记录，找出预约图书时的延迟，比较缩短重试等待前后的耗时。" content="Find the delay in a library request. Replay real local OpenTelemetry traces, inspect a retry and compare the result with a shorter wait.">
+  <title data-zh="TraceTide | 排查图书预约延迟">TraceTide | Library hold investigation</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
@@ -24,44 +16,44 @@
 <body>
   <header class="site">
     <div class="brand"><img src="./mark.svg" alt="" width="36" height="36">TraceTide</div>
-    <nav aria-label="Resources">
+    <nav aria-label="Resources" data-zh-label="辅助工具">
       <button id="guide" hidden>
         <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M8 7.5a2.2 2.2 0 1 1 3 2L10 11m0 2.7v.1"/></svg>
-        <span>Trace guide</span>
+        <span data-zh="读图指南">Trace guide</span>
       </button>
     </nav>
   </header>
   <main>
-    <div id="loading" role="status" hidden>Loading the recorded requests…</div>
-    <noscript>Enable JavaScript and reload to inspect the five recordings.</noscript>
+    <div id="loading" role="status" hidden data-zh="正在加载请求记录…">Loading the recorded requests…</div>
+    <noscript>Enable JavaScript and reload to inspect the five recordings.<br><span lang="zh-CN">请启用 JavaScript 并重新加载，以查看五次请求的记录。</span></noscript>
     <section id="failure" hidden>
-      <h1>The recordings could not load</h1>
-      <p>Check your connection, then reopen the demo.</p>
-      <a href="./">Try again</a>
+      <h1 data-zh="无法加载请求记录">The recordings could not load</h1>
+      <p data-zh="请检查网络连接后重试。">Check your connection, then reopen the demo.</p>
+      <a href="./" data-zh="重试">Try again</a>
     </section>
     <div id="lab" hidden>
       <div class="intro">
         <div>
           <h1 id="title"></h1>
-          <p>Replay a recorded library request. The catalog and inventory checks run in parallel.</p>
+          <p data-zh="回放一次图书预约请求，看看书目和库存是怎样同时查询的。">Replay a recorded library request. The catalog and inventory checks run in parallel.</p>
         </div>
         <button id="reset">
           <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3v5h5M3 8a7 7 0 1 1 .6 6"/></svg>
-          Reset
+          <span data-zh="重置">Reset</span>
         </button>
       </div>
-      <div class="cases" role="group" aria-label="Recorded requests" id="cases"></div>
+      <div class="cases" role="group" aria-label="Recorded requests" data-zh-label="已录制的请求" id="cases"></div>
       <div class="workspace">
         <section aria-labelledby="waterfall-heading" class="waterfall">
           <div class="chart-top">
-            <h2 id="waterfall-heading">Request timeline</h2>
+            <h2 id="waterfall-heading" data-zh="请求时间线">Request timeline</h2>
             <span id="outcome"></span>
             <button id="expand" aria-pressed="false" aria-controls="rows"></button>
           </div>
           <div class="axis" aria-hidden="true">
-            <span>Operation</span>
+            <span data-zh="操作">Operation</span>
             <span id="ticks"></span>
-            <span>Duration</span>
+            <span data-zh="耗时">Duration</span>
           </div>
           <div class="plot">
             <div id="rows">
@@ -72,37 +64,37 @@
           <div class="scrub">
             <button id="replay">
               <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3.5l11 6.5-11 6.5Z"/></svg>
-              <span>Replay</span>
+              <span data-zh="回放">Replay</span>
             </button>
-            <input type="range" id="scrubber" aria-describedby="clock-note" aria-label="Move through the recorded request" min="0" max="1000" step="1" value="1000">
+            <input type="range" id="scrubber" aria-describedby="clock-note" aria-label="Move through the recorded request" data-zh-label="拖动以查看请求进度" min="0" max="1000" step="1" value="1000">
             <output id="elapsed" for="scrubber" aria-live="off"></output>
           </div>
-          <p id="clock-note">Drag to inspect the steps. Replay stretches this request to four seconds.</p>
+          <p id="clock-note" data-zh="拖动滑块查看各个步骤。回放会将这次请求放慢到 4 秒。">Drag to inspect the steps. Replay stretches this request to four seconds.</p>
         </section>
-        <aside aria-label="Investigate the delay">
+        <aside aria-label="Investigate the delay" data-zh-label="排查延迟">
           <section class="exercise" aria-labelledby="question">
-            <h2 id="question">Which lookup finished last?</h2>
+            <h2 id="question" data-zh="哪项查询最后完成？">Which lookup finished last?</h2>
             <div class="answers" role="group" aria-labelledby="question">
-              <button data-answer="catalog"><span class="cat dot"></span>Catalog</button>
-              <button data-answer="inventory"><span class="inv dot"></span>Inventory</button>
+              <button data-answer="catalog"><span class="cat dot"></span><span data-zh="书目">Catalog</span></button>
+              <button data-answer="inventory"><span class="inv dot"></span><span data-zh="库存">Inventory</span></button>
             </div>
             <div id="result" aria-live="polite"></div>
           </section>
           <section class="compare" aria-labelledby="compare-title">
-            <h2 id="compare-title">Compare recordings</h2>
-            <label for="reference">Reference</label>
+            <h2 id="compare-title" data-zh="对比请求">Compare recordings</h2>
+            <label for="reference" data-zh="参照">Reference</label>
             <select id="reference"></select>
-            <div class="key" aria-hidden="true"><span>Selected</span><span>Reference</span></div>
+            <div class="key" aria-hidden="true"><span data-zh="当前">Selected</span><span data-zh="参照">Reference</span></div>
             <div id="diffs" aria-live="polite"></div>
             <p id="conclusion"></p>
           </section>
         </aside>
       </div>
       <div class="details">
-        <p><strong>Local OpenTelemetry recordings.</strong> Each case follows one HTTP request under controlled conditions.</p>
+        <p><strong data-zh="本地录制的 OpenTelemetry 链路。">Local OpenTelemetry recordings.</strong> <span data-zh="每个场景对应一次在受控条件下发出的 HTTP 请求。">Each case follows one HTTP request under controlled conditions.</span></p>
         <button id="download">
           <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
-          Download trace JSON
+          <span data-zh="下载链路 JSON">Download trace JSON</span>
         </button>
       </div>
     </div>
@@ -110,20 +102,20 @@
   <dialog id="help" aria-labelledby="help-title">
     <form method="dialog">
       <div class="heading">
-        <h2 id="help-title">How to read a trace</h2>
-        <button aria-label="Close guide" autofocus><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+        <h2 id="help-title" data-zh="怎样读懂一条请求链路？">How to read a trace</h2>
+        <button aria-label="Close guide" data-zh-label="关闭指南" autofocus><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
       </div>
-      <p>A trace follows one request through multiple services. Each timed step is called a span.</p>
-      <h3>Follow the bars</h3>
-      <p>Each row starts when its operation begins. The width shows how long it runs. A row underneath can be part of the operation above it. Select any row for its timing and HTTP evidence.</p>
-      <h3>Read across, then down</h3>
-      <p>The library checks the book record in the catalog and looks for a copy in inventory. The gateway waits for both answers. Look for the bar that ends last. Adding both durations would count the time spent together twice.</p>
-      <h3>Check how much time a step adds</h3>
-      <p>Own time excludes child spans. Blocking time counts only the branch that finishes last, plus work outside the parallel checks. The gateway gets the brief gap before that branch starts.</p>
-      <h3>Compare the same failure</h3>
-      <p>In Slow hold and Shorter wait, the first inventory call returns HTTP 503. One recording uses a fixed delay. The other follows a shorter delay suggested by the local service. Compare the two recordings to see what changed.</p>
-      <p>These are recorded OpenTelemetry spans from local HTTP services. The demo replays those measurements in your browser. It never reserves a book.</p>
-      <button class="primary">Back to the traces</button>
+      <p data-zh="一条链路记录一次请求在多个服务间的执行过程。每个计时步骤称为一个 span，时间单位是毫秒（ms）。">A trace follows one request through multiple services. Each timed step is called a span.</p>
+      <h3 data-zh="看懂时间条">Follow the bars</h3>
+      <p data-zh="每行的色条从操作开始的时刻画起，长度表示耗时。缩进的行表示上一步里的子操作。点任意一行，查看耗时和 HTTP 信息。">Each row starts when its operation begins. The width shows how long it runs. A row underneath can be part of the operation above it. Select any row for its timing and HTTP evidence.</p>
+      <h3 data-zh="找出最后完成的查询">Read across, then down</h3>
+      <p data-zh="书目查询核对图书信息，库存查询检查有没有可借的书。网关要等两边都返回结果。看看哪根色条的右端更靠后。两项查询同时运行，直接相加会重复计算重叠的时间。">The library checks the book record in the catalog and looks for a copy in inventory. The gateway waits for both answers. Look for the bar that ends last. Adding both durations would count the time spent together twice.</p>
+      <h3 data-zh="区分自身耗时与阻塞时间">Check how much time a step adds</h3>
+      <p data-zh="自身耗时会扣除子操作占用的时间。计算阻塞时间时，两个并行分支只计入最后完成的那个，另外还要算上并行查询之外的工作。该分支启动前的短暂空档计入网关。">Own time excludes child spans. Blocking time counts only the branch that finishes last, plus work outside the parallel checks. The gateway gets the brief gap before that branch starts.</p>
+      <h3 data-zh="对比两种重试方式">Compare the same failure</h3>
+      <p data-zh="在「预约缓慢」和「缩短等待」中，首次库存查询都返回 HTTP 503。前者等待固定时长后重试，后者采用本地服务建议的较短等待时间。对比这两次请求，看看结果有什么变化。">In Slow hold and Shorter wait, the first inventory call returns HTTP 503. One recording uses a fixed delay. The other follows a shorter delay suggested by the local service. Compare the two recordings to see what changed.</p>
+      <p data-zh="这些数据由 OpenTelemetry 在本地 HTTP 服务上录制。演示只在浏览器里回放，不会实际预约图书。">These are recorded OpenTelemetry spans from local HTTP services. The demo replays those measurements in your browser. It never reserves a book.</p>
+      <button class="primary" data-zh="返回请求时间线">Back to the traces</button>
     </form>
   </dialog>
   <div class="sr" id="announce" aria-live="polite"></div>

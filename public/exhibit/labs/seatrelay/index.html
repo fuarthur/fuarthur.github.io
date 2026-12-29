@@ -5,18 +5,10 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SeatRelay | Office hours</title>
-
-
-
-
-
-
-
-
+  <title data-zh="SeatRelay | 答疑预约">SeatRelay | Office hours</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
-  <meta name="description" content="Manage an office hours queue. Release a seat, promote the first person waiting, and replay a lost reservation receipt.">
+  <meta name="description" content="Manage an office hours queue. Release a seat, promote the first person waiting, and replay a lost reservation receipt." data-zh-content="管理答疑预约。试试让出座位，让排在第一位的同学补上，再取回丢失的预约回执。">
   <script defer src="./sql-wasm.js"></script>
   <script type="module" src="./board.js"></script>
 </head>
@@ -32,26 +24,26 @@
         </svg>
         SeatRelay
       </div>
-      <span class="tagline">Office hours</span>
-      <span id="mode" hidden>Browser demo</span>
+      <span class="tagline" data-zh="答疑预约">Office hours</span>
+      <span id="mode" hidden data-zh="浏览器演示">Browser demo</span>
       <button id="reset" class="text" hidden>
         <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7a7 7 0 1 1-.6 5M8 7H3V2"/>
-        </svg>Reset demo
+        </svg><span data-zh="重置演示">Reset demo</span>
       </button>
       <button id="refresh" class="text">
         <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <path d="M16 7a7 7 0 1 0 .6 5M12 7h5V2"/>
-        </svg>Refresh
+        </svg><span data-zh="刷新">Refresh</span>
       </button>
-      <button id="new" class="solid" disabled><span aria-hidden="true">+</span> New session</button>
+      <button id="new" class="solid" disabled><span aria-hidden="true">+</span> <span data-zh="新建场次">New session</span></button>
     </div>
   </header>
   <main>
-    <noscript>Enable JavaScript to open the queue.</noscript>
+    <noscript>Enable JavaScript to open the queue. <span lang="zh-CN">请启用 JavaScript 以打开预约队列。</span></noscript>
     <div class="title">
-      <h1 id="heading">Opening the board…</h1>
-      <select id="picker" aria-label="Switch session" hidden></select>
+      <h1 id="heading" data-zh="正在打开预约面板…">Opening the board…</h1>
+      <select id="picker" aria-label="Switch session" data-zh-label="切换场次" hidden></select>
     </div>
     <section id="drill" aria-labelledby="drill-title" hidden>
       <div class="exercise">
@@ -77,23 +69,23 @@
           <h2 id="drill-title"></h2>
           <p id="drill-note"></p>
         </div>
-        <button class="solid" id="simulate">Simulate a lost reply</button>
+        <button class="solid" id="simulate" data-zh="模拟丢失回执">Simulate a lost reply</button>
       </div>
       <details id="inspect" hidden>
-        <summary>Inspect request</summary>
+        <summary data-zh="查看请求详情">Inspect request</summary>
         <dl>
-          <dt>Request ID</dt><dd id="request-key"></dd>
-          <dt>Attempts</dt><dd id="attempts"></dd>
-          <dt>Original receipt</dt><dd id="decision"></dd>
-          <dt>Current ticket</dt><dd id="current-ticket"></dd>
+          <dt data-zh="请求 ID">Request ID</dt><dd id="request-key"></dd>
+          <dt data-zh="请求次数">Attempts</dt><dd id="attempts"></dd>
+          <dt data-zh="原始回执">Original receipt</dt><dd id="decision"></dd>
+          <dt data-zh="当前票号">Current ticket</dt><dd id="current-ticket"></dd>
         </dl>
       </details>
     </section>
     <div id="feedback" role="status" aria-live="polite"></div>
     <div id="warning" role="alert"></div>
-    <button id="retry" class="solid" hidden>Retry the same request</button>
+    <button id="retry" class="solid" hidden data-zh="重发同一请求">Retry the same request</button>
     <div id="empty" hidden>
-      <p>Open a new session and choose how many seats to offer. When the seats fill, each new arrival joins the waitlist.</p>
+      <p data-zh="新建场次，设置座位数。座位满后，新来的同学将按顺序候补。">Open a new session and choose how many seats to offer. When the seats fill, each new arrival joins the waitlist.</p>
     </div>
     <div id="board" hidden>
       <aside>
@@ -101,53 +93,53 @@
           <div class="availability">
             <div class="seat-map">
               <div id="seats" aria-hidden="true"></div>
-              <a class="jump" href="#roster">View roster</a>
+              <a class="jump" href="#roster" data-zh="查看名单">View roster</a>
             </div>
             <h2 id="availability"></h2>
             <p id="next"></p>
           </div>
           <form id="join">
-            <label for="alias">Your alias</label>
-            <input id="alias" autocomplete="off" required maxlength="24" placeholder="e.g. Lark" aria-describedby="alias-help">
-            <span id="alias-help">Start with a letter. Use up to 24 English letters, digits, hyphens or underscores.</span>
-            <button id="enter" class="gold">Take a seat</button>
+            <label for="alias" data-zh="你的代号">Your alias</label>
+            <input id="alias" autocomplete="off" required maxlength="24" placeholder="e.g. Lark" data-zh-placeholder="例如 Lark" aria-describedby="alias-help">
+            <span id="alias-help" data-zh="以英文字母开头，最多 24 个字符。可用英文字母、数字、连字符或下划线。">Start with a letter. Use up to 24 English letters, digits, hyphens or underscores.</span>
+            <button id="enter" class="gold" data-zh="预约座位">Take a seat</button>
           </form>
         </div>
-        <p class="privacy" id="local">Local desk. Use made-up aliases. Anyone on this device can manage tickets.</p>
-        <p class="privacy" id="browser" hidden>SQLite runs in this tab. Reloading clears the board. Use made-up aliases.</p>
-        <nav aria-label="Project links">
-          <a href="./sql.js-LICENSE.txt" id="license" hidden>sql.js license</a>
+        <p class="privacy" id="local" data-zh="请使用虚构的代号。这台设备上的所有人都能管理本地预约。">Local desk. Use made-up aliases. Anyone on this device can manage tickets.</p>
+        <p class="privacy" id="browser" hidden data-zh="SQLite 只在这个标签页中运行。刷新页面会清空预约，请使用虚构的代号。">SQLite runs in this tab. Reloading clears the board. Use made-up aliases.</p>
+        <nav aria-label="Project links" data-zh-label="项目链接">
+          <a href="./sql.js-LICENSE.txt" id="license" hidden data-zh="sql.js 许可协议">sql.js license</a>
         </nav>
       </aside>
-      <section class="roster" id="roster" aria-label="Session roster" tabindex="-1">
-        <div class="label"><h2>Seated</h2><span id="taken"></span></div>
+      <section class="roster" id="roster" aria-label="Session roster" data-zh-label="本场名单" tabindex="-1">
+        <div class="label"><h2 data-zh="已入座">Seated</h2><span id="taken"></span></div>
         <ul id="seated"></ul>
         <p id="open"></p>
-        <div class="label waiting"><h2>Waitlist</h2><span id="count"></span></div>
+        <div class="label waiting"><h2 data-zh="候补名单">Waitlist</h2><span id="count"></span></div>
         <ol id="waiting"></ol>
-        <p id="no-wait">No one is waiting.</p>
+        <p id="no-wait" data-zh="暂无候补。">No one is waiting.</p>
       </section>
     </div>
   </main>
   <dialog id="create" aria-labelledby="session-label">
     <form id="session-form">
-      <h2 id="session-label">New session</h2>
-      <label for="title">Topic</label>
-      <input id="title" required maxlength="80" autocomplete="off" placeholder="e.g. Graph traversal clinic" autofocus>
-      <label for="capacity">Seats</label>
+      <h2 id="session-label" data-zh="新建场次">New session</h2>
+      <label for="title" data-zh="答疑主题">Topic</label>
+      <input id="title" required maxlength="80" autocomplete="off" placeholder="e.g. Graph traversal clinic" data-zh-placeholder="例如 图遍历答疑" autofocus>
+      <label for="capacity" data-zh="座位数">Seats</label>
       <input id="capacity" type="number" value="3" required min="1" max="100">
       <div class="buttons">
-        <button type="button" class="text" data-close>Cancel</button>
-        <button class="solid">Open session</button>
+        <button type="button" class="text" data-close data-zh="取消">Cancel</button>
+        <button class="solid" data-zh="创建场次">Open session</button>
       </div>
     </form>
   </dialog>
   <dialog id="confirm" aria-labelledby="confirm-title">
     <h2 id="confirm-title"></h2>
-    <p>Rejoining puts this alias at the back of the line.</p>
+    <p data-zh="取消后再用这个代号预约，需要从队尾重新排队。">Rejoining puts this alias at the back of the line.</p>
     <div class="buttons">
-      <button class="text" data-close autofocus>Keep ticket</button>
-      <button class="solid" id="release">Cancel ticket</button>
+      <button class="text" data-close autofocus data-zh="保留预约">Keep ticket</button>
+      <button class="solid" id="release" data-zh="取消预约">Cancel ticket</button>
     </div>
   </dialog>
 </body>

@@ -24,17 +24,15 @@ const formats = {
   '.xml': 'application/xml',
 }
 
-export function serve(root, mounts = new Map(), guests = new Map()) {
+export function serve() {
+  const base = fileURLToPath(new URL('./public', import.meta.url))
   return createServer(async (req, res) => {
     try {
       let name = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
       if (name.endsWith('/')) name += 'index.html'
-      const segment = name.split('/')[1]
-      const base = resolve(mounts.get(segment) ?? root)
-      if (mounts.has(segment)) name = name.slice(segment.length + 1)
       const path = resolve(base, '.' + name)
       if (!path.startsWith(base + sep) || name.includes('/.')) return res.writeHead(403).end()
-      const data = guests.get(name) ?? (await readFile(path))
+      const data = await readFile(path)
       res.writeHead(200, {
         'Content-Type': formats[extname(path)] ?? 'application/octet-stream',
         'Content-Length': data.length,
@@ -49,7 +47,9 @@ export function serve(root, mounts = new Map(), guests = new Map()) {
   })
 }
 
-const site = serve(fileURLToPath(new URL('./public', import.meta.url)))
-site.listen(0, '127.0.0.1', () => {
-  console.log('Open http://127.0.0.1:' + site.address().port + '/')
-})
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const site = serve()
+  site.listen(0, '127.0.0.1', () => {
+    console.log('Open http://127.0.0.1:' + site.address().port + '/')
+  })
+}

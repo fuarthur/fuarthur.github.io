@@ -1,13 +1,13 @@
 export default {
   tracetide: [
-    { target: '#mitigated', en: 'Try Shorter wait', zh: '缩短重试等待' },
-    { target: '#reference', en: 'Check for Slow hold', zh: '确认参照为 Slow hold' },
+    { target: '#mitigated', en: 'Try Shorter wait', zh: '选择缩短等待' },
+    { target: '#reference', en: 'Check for Slow hold', zh: '确认参照为「预约缓慢」' },
     { target: '#diffs .delta:first-child', en: 'Read the time saved', zh: '看请求省了多久' },
   ],
   rowsignal: [
     { target: '#reset', en: 'Reset the map', zh: '重置地图' },
-    { target: '#inspector button.primary:has(use[href="#tick"])', en: 'Fix R105', zh: '修正 R105' },
-    { target: '[data-station="LIB"]', en: 'Open Library', zh: '查看图书馆车站' },
+    { target: '#inspector button.primary:has(use[href="#tick"])', en: 'Fix R105', zh: '为 R105 应用修正' },
+    { target: '[data-station="LIB"]', en: 'Open Library', zh: '打开图书馆站点' },
   ],
   tilepress: [
     { target: '#reset', en: 'Reset to 16 px', zh: '恢复 16 像素分块' },
@@ -19,7 +19,7 @@ export default {
     {
       target: '#drill:not(.recovered):has(#inspect:not([hidden])) #simulate',
       en: 'Retry once',
-      zh: '重试一次',
+      zh: '重发同一请求',
     },
     { target: '#drill.recovered #drill-note', en: 'Read the receipt', zh: '查看取回的票号' },
   ],

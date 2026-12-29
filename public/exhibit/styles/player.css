@@ -269,12 +269,28 @@ body[data-view='demo'] #notice {
     font-size: 0.865rem;
   }
 }
+@media (max-width: 315px) {
+  .viewer-bar .ask .ico {
+    display: none;
+  }
+}
 @media (max-height: 480px) {
   .viewer-bar {
     padding-block: env(safe-area-inset-top) 0;
   }
   #question {
     max-height: 49dvh;
+  }
+  .viewport .frame-state {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-content: safe center;
+    overflow: auto;
+    gap: 3px 16px;
+    padding-block: 6px;
+  }
+  .frame-state span {
+    grid-column: 1 / -1;
   }
 }
 

@@ -6,16 +6,8 @@
   <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f5fb">
-  <meta name="description" content="Watch a lossless Rust codec compress an image, tile by tile. Compare pixel data, inspect the encoded file and try your own images in the browser.">
-  <title>TilePress · Lossless image lab</title>
-
-
-
-
-
-
-
-
+  <meta name="description" data-zh-content="看看 Rust 无损编解码器怎样逐块压缩图像。在浏览器里比较像素数据、查看编码结果，或试试自己的图片。" content="Watch a lossless Rust codec compress an image, tile by tile. Compare pixel data, inspect the encoded file and try your own images in the browser.">
+  <title data-zh="TilePress · 无损图像压缩实验室">TilePress · Lossless image lab</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
@@ -36,45 +28,45 @@
   </svg>
   <header><div class="wrap mast">
     <h1><img src="./mark.svg" width="32" height="32" alt="">TilePress</h1>
-    <p>Lossless image lab</p>
-    <nav aria-label="More about TilePress">
-      <button id="help"><svg aria-hidden="true"><use href="#i-help"/></svg>How it works</button>
+    <p data-zh="无损图像压缩实验室">Lossless image lab</p>
+    <nav aria-label="More about TilePress" data-zh-label="了解 TilePress">
+      <button id="help"><svg aria-hidden="true"><use href="#i-help"/></svg><span data-zh="使用说明">How it works</span></button>
     </nav>
   </div></header>
 
   <main class="wrap">
-    <noscript>This demo needs JavaScript and WebAssembly. Enable them and reload to try the codec.</noscript>
+    <noscript>This demo needs JavaScript and WebAssembly. Enable them and reload to try the codec. <span lang="zh-CN">请启用 JavaScript 和 WebAssembly 后刷新页面。</span></noscript>
     <div id="message" role="alert" hidden></div>
-    <div id="loading" role="status">Opening the image lab…</div>
+    <div id="loading" role="status" data-zh="正在打开图像实验室…">Opening the image lab…</div>
     <div id="lab" hidden>
       <div class="sourcebar">
-        <div class="choices" role="group" aria-label="Sample images">
-          <button data-sample="observatory" aria-pressed="true"><img src="./observatory.png" width="30" height="26" alt="">Observatory</button>
-          <button data-sample="gradient" aria-pressed="false"><canvas id="gradient" width="30" height="26" aria-hidden="true"></canvas>Gradient</button>
-          <button data-sample="noise" aria-pressed="false"><canvas id="noise" width="30" height="26" aria-hidden="true"></canvas>Noise</button>
+        <div class="choices" role="group" aria-label="Sample images" data-zh-label="示例图片">
+          <button data-sample="observatory" aria-pressed="true"><img src="./observatory.png" width="30" height="26" alt=""><span data-zh="天文台">Observatory</span></button>
+          <button data-sample="gradient" aria-pressed="false"><canvas id="gradient" width="30" height="26" aria-hidden="true"></canvas><span data-zh="渐变图">Gradient</span></button>
+          <button data-sample="noise" aria-pressed="false"><canvas id="noise" width="30" height="26" aria-hidden="true"></canvas><span data-zh="噪点图">Noise</span></button>
         </div>
-        <button id="open"><svg aria-hidden="true"><use href="#i-upload"/></svg>Open file</button>
-        <input type="file" id="file" accept=".png,.jpg,.jpeg,.tp,image/png,image/jpeg" hidden aria-label="Choose a PNG, JPEG or TilePress file">
-        <span id="privacy"><svg aria-hidden="true"><use href="#i-privacy"/></svg>Files stay in this tab</span>
-        <button id="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+        <button id="open"><svg aria-hidden="true"><use href="#i-upload"/></svg><span data-zh="打开文件">Open file</span></button>
+        <input type="file" id="file" accept=".png,.jpg,.jpeg,.tp,image/png,image/jpeg" hidden aria-label="Choose a PNG, JPEG or TilePress file" data-zh-label="选择 PNG、JPEG 或 TilePress 文件">
+        <span id="privacy"><svg aria-hidden="true"><use href="#i-privacy"/></svg><span data-zh="文件仅在本标签页处理">Files stay in this tab</span></span>
+        <button id="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg><span data-zh="重置">Reset</span></button>
       </div>
       <div class="workbench">
-        <section aria-label="Tile explorer" class="explorer">
+        <section aria-label="Tile explorer" data-zh-label="查看分块" class="explorer">
           <div class="toolbar">
-            <div role="group" aria-label="Image view" class="switch">
-              <button id="pixels" aria-pressed="true"><svg aria-hidden="true"><use href="#i-image"/></svg>Pixels</button>
-              <button id="map" aria-pressed="false"><svg aria-hidden="true"><use href="#i-map"/></svg>Mode map</button>
+            <div role="group" aria-label="Image view" data-zh-label="图像视图" class="switch">
+              <button id="pixels" aria-pressed="true"><svg aria-hidden="true"><use href="#i-image"/></svg><span data-zh="像素">Pixels</span></button>
+              <button id="map" aria-pressed="false"><svg aria-hidden="true"><use href="#i-map"/></svg><span data-zh="模式图">Mode map</span></button>
             </div>
             <span id="dimensions"></span>
-            <div class="zoom" role="group" aria-label="Magnification">
-              <button id="out" aria-label="Zoom out"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
-              <button id="fit" title="Fit image"><span id="level">1×</span><span class="sr">Fit image</span></button>
-              <button id="in" aria-label="Zoom in"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+            <div class="zoom" role="group" aria-label="Magnification" data-zh-label="缩放">
+              <button id="out" aria-label="Zoom out" data-zh-label="缩小"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+              <button id="fit" title="Fit image" data-zh-title="适应窗口"><span id="level">1×</span><span class="sr" data-zh="适应窗口">Fit image</span></button>
+              <button id="in" aria-label="Zoom in" data-zh-label="放大"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
             </div>
           </div>
           <p id="filename" hidden></p>
           <div class="viewport">
-            <canvas id="stage" width="512" height="320" tabindex="0" role="application" aria-label="Inspect image tiles" aria-describedby="instructions">
+            <canvas id="stage" width="512" height="320" tabindex="0" role="application" aria-label="Inspect image tiles" data-zh-label="查看图像分块" aria-describedby="instructions" data-zh="选择一个分块，查看它的存储方式。">
               Select a tile to examine how the codec stores it.
             </canvas>
           </div>
@@ -82,19 +74,19 @@
             <canvas id="loupe" width="64" height="64" aria-hidden="true"></canvas>
             <div class="tileData">
               <div class="title"><span class="swatch" id="swatch"></span><strong id="method"></strong><span id="position"></span></div>
-              <div class="inspect"><span id="tileSize"></span><button id="bytes">View bytes</button></div>
-              <p id="instructions">Point or use the arrow keys to inspect a tile.</p>
+              <div class="inspect"><span id="tileSize"></span><button id="bytes" data-zh="查看字节">View bytes</button></div>
+              <p id="instructions" data-zh="移动指针或按方向键查看分块。">Point or use the arrow keys to inspect a tile.</p>
             </div>
             <div class="move">
-              <button id="prev" aria-label="Previous tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              <button id="next" aria-label="Next tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button id="prev" aria-label="Previous tile" data-zh-label="上一个分块"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button id="next" aria-label="Next tile" data-zh-label="下一个分块"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </div>
         </section>
 
-        <section class="report" aria-label="Compression results">
+        <section class="report" aria-label="Compression results" data-zh-label="压缩结果">
           <fieldset>
-            <legend>Tile size <span>(px)</span></legend>
+            <legend><span data-zh="分块边长">Tile size</span> <span data-zh="（像素）">(px)</span></legend>
             <span id="total"></span>
             <div class="sizes">
               <label><input type="radio" name="size" value="4"><span>4</span></label>
@@ -106,53 +98,53 @@
           </fieldset>
           <div class="result">
             <h2 id="difference"></h2>
-            <div class="barName">Raw RGBA <span id="raw"></span></div>
+            <div class="barName"><span data-zh="原始 RGBA">Raw RGBA</span> <span id="raw"></span></div>
             <div class="track"><div id="rawBar"></div></div>
             <div class="barName">TilePress <span id="encoded"></span></div>
             <div class="track"><div id="storedBar"></div></div>
             <p id="overhead"></p>
           </div>
           <div class="breakdown">
-            <h2>Storage modes</h2>
+            <h2 data-zh="存储模式">Storage modes</h2>
             <div id="modes"></div>
-            <p id="modeTip">Choose a mode to find a matching tile.</p>
+            <p id="modeTip" data-zh="选择一种模式，定位使用它的分块。">Choose a mode to find a matching tile.</p>
           </div>
           <div class="export">
             <p id="proof"><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></p>
-            <button id="download"><svg aria-hidden="true"><use href="#i-download"/></svg>Download .tp</button>
+            <button id="download"><svg aria-hidden="true"><use href="#i-download"/></svg><span data-zh="下载 .tp">Download .tp</span></button>
           </div>
         </section>
       </div>
       <div id="updates" role="status" class="sr"></div>
-      <p class="note">Rust runs in your browser with WebAssembly. Sizes compare decoded RGBA pixels with the complete .tp file.</p>
+      <p class="note" data-zh="Rust 通过 WebAssembly 在浏览器中运行。此处比较解码后的 RGBA 像素与完整 .tp 文件的大小。">Rust runs in your browser with WebAssembly. Sizes compare decoded RGBA pixels with the complete .tp file.</p>
     </div>
   </main>
   <dialog id="binary" aria-labelledby="tile-title">
-    <form method="dialog"><button aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
-    <h2 id="tile-title">Encoded tile</h2>
+    <form method="dialog"><button aria-label="Close" data-zh-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    <h2 id="tile-title" data-zh="分块编码">Encoded tile</h2>
     <p id="range"></p>
     <p id="example"></p>
-    <h3 id="dump-title">Hexadecimal bytes</h3>
+    <h3 id="dump-title" data-zh="十六进制字节">Hexadecimal bytes</h3>
     <code id="dump"></code>
-    <p>The first byte identifies the mode. Each pair of digits is one byte.</p>
+    <p data-zh="第一个字节标明存储模式。每两位十六进制数表示一个字节。">The first byte identifies the mode. Each pair of digits is one byte.</p>
   </dialog>
   <dialog id="guide" aria-labelledby="guide-title">
-    <form method="dialog"><button aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
-    <h2 id="guide-title">How TilePress works</h2>
-    <p>A Rust encoder splits the image into square tiles. For each tile it picks the smallest of four representations, then a decoder rebuilds the pixels. TilePress compares every red, green, blue and alpha channel.</p>
-    <h3>Try the extremes</h3>
-    <p>Choose Observatory at 4 px to see all four modes. Try Gradient to see how small changes pack together. Then try Noise. Random colors rarely repeat, so the file grows by a one-byte tag per tile plus a 12-byte header.</p>
-    <p>The mode map colors each tile by its storage method. Within one color, darker tiles use more bytes per pixel.</p>
+    <form method="dialog"><button aria-label="Close" data-zh-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    <h2 id="guide-title" data-zh="TilePress 的工作原理">How TilePress works</h2>
+    <p data-zh="Rust 编码器把图片切成方块。每一块都从四种存储模式中选出最省空间的一种。解码器还原图片后，TilePress 会逐个像素核对红、绿、蓝和透明度这四个通道。">A Rust encoder splits the image into square tiles. For each tile it picks the smallest of four representations, then a decoder rebuilds the pixels. TilePress compares every red, green, blue and alpha channel.</p>
+    <h3 data-zh="比较三种样图">Try the extremes</h3>
+    <p data-zh="选择「天文台」，把分块边长设为 4 像素，就能看到全部四种模式。试试「渐变图」，观察细微的颜色变化如何节省空间。再切到「噪点图」。随机颜色很少重复，文件反而会增大，因为每块都要加 1 字节的标记，文件头还要占 12 字节。">Choose Observatory at 4 px to see all four modes. Try Gradient to see how small changes pack together. Then try Noise. Random colors rarely repeat, so the file grows by a one-byte tag per tile plus a 12-byte header.</p>
+    <p data-zh="模式图用不同颜色表示每块的存储模式。同一模式下，颜色越深，每个像素占用的字节越多。">The mode map colors each tile by its storage method. Within one color, darker tiles use more bytes per pixel.</p>
     <dl>
-      <dt>Solid</dt><dd>Store one color for the entire tile.</dd>
-      <dt>Runs</dt><dd>Store each streak of identical pixels as a color and a count.</dd>
-      <dt>Delta</dt><dd>Store the first color, then small differences from one pixel to the next. Large jumps need a full color and a marker.</dd>
-      <dt>Raw</dt><dd>Keep all four bytes of every pixel.</dd>
+      <dt data-zh="纯色">Solid</dt><dd data-zh="整个分块只需存一种颜色。">Store one color for the entire tile.</dd>
+      <dt data-zh="游程">Runs</dt><dd data-zh="连续相同的像素只存一次颜色，再记下重复次数。">Store each streak of identical pixels as a color and a count.</dd>
+      <dt data-zh="差分">Delta</dt><dd data-zh="先存第一个像素的颜色，再记录相邻像素间的微小差值。变化太大时，改存一个标记和完整颜色。">Store the first color, then small differences from one pixel to the next. Large jumps need a full color and a marker.</dd>
+      <dt data-zh="原样">Raw</dt><dd data-zh="保留每个像素的全部四个字节。">Keep all four bytes of every pixel.</dd>
     </dl>
-    <h3>Inspect or save a file</h3>
-    <p>Point at the image or tap a tile to inspect it. Click to hold the selection. Use the arrow keys to move, Escape to release it and + or − to zoom.</p>
-    <p>Open a static PNG or JPEG up to 5 MiB, 2,048 pixels per side and 1,048,576 pixels total. The test starts with the browser’s decoded pixels. Original file bytes and metadata are outside the comparison.</p>
-    <p>Download a .tp file and reopen it here to inspect its contents. An imported archive has no original image to compare. Changing tile size starts a new comparison against its decoded pixels.</p>
+    <h3 data-zh="查看与保存文件">Inspect or save a file</h3>
+    <p data-zh="移动指针或轻点图片即可查看分块。点击可锁定选择。用方向键移动，按 Esc 解除锁定，按 + 或 − 缩放。">Point at the image or tap a tile to inspect it. Click to hold the selection. Use the arrow keys to move, Escape to release it and + or − to zoom.</p>
+    <p data-zh="可以打开不超过 5 MiB 的静态 PNG 或 JPEG 图片。每边最多 2,048 像素，总计最多 1,048,576 像素。测试从浏览器解码出的像素开始，原文件的字节和元数据不参与比较。">Open a static PNG or JPEG up to 5 MiB, 2,048 pixels per side and 1,048,576 pixels total. The test starts with the browser’s decoded pixels. Original file bytes and metadata are outside the comparison.</p>
+    <p data-zh="下载 .tp 文件后，可在这里重新打开并查看内容。导入的 .tp 文件没有原图可供核对。更改分块边长后，实验会以解码出的像素为基准重新比较。">Download a .tp file and reopen it here to inspect its contents. An imported archive has no original image to compare. Changing tile size starts a new comparison against its decoded pixels.</p>
   </dialog>
 </body>
 </html>
