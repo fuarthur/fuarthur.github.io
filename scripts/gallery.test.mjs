@@ -111,3 +111,18 @@ test('The small-screen challenge shows feedback after a wrong answer', async t =
     return rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1
   }))
 })
+
+test('Direct links explain how to start each demo without relying on scripts', async t => {
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  t.after(() => page.close())
+  await page.goto(origin + '/exhibit/projects.html')
+  const links = await page.locator('a[href$="?lang=zh"]').evaluateAll(nodes => nodes.map(a => a.href))
+  assert.equal(links.length, 10)
+  links.push(origin + '/exhibit/labs/weektrace/report.html?lang=zh')
+  for (const url of links) {
+    assert.equal(new URL(url).origin, origin)
+    await page.goto(url)
+    const message = await page.locator('noscript').allInnerTexts()
+    assert.match(message.join(' '), /JavaScript.*[\u4e00-\u9fff]/s, new URL(url).pathname)
+  }
+})
