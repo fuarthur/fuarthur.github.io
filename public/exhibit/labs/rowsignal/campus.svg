@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 492" preserveAspectRatio="none">
+  <defs>
+    <pattern id="city" width="124" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+      <rect width="124" height="88" fill="#eeeee7"/>
+      <path d="M0 0H124M0 0V88" stroke="#fffefa" stroke-width="11"/>
+      <path fill="#e1e0d6" d="M16 16h31v12H31v12H16Zm39 0h20v15H55Zm29 0h25v32H97V28H84ZM17 49h14v22H17Zm24 1h37v20H41Zm47 6h20v14H88Z"/>
+    </pattern>
+    <pattern id="ripples" width="67" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <rect width="67" height="38" fill="#acdcee"/>
+      <path d="M4 12h20m5 0h4m8 14h13" stroke="#d3f4fa" stroke-width="2" stroke-linecap="round"/>
+    </pattern>
+    <g id="tree">
+      <circle cx="2" cy="3" r="7" fill="#388765" opacity=".18"/>
+      <circle r="7" fill="#96c89a"/>
+      <circle cx="-1" cy="-1" r="5.5" fill="#b1d8a0"/>
+      <circle cx="-2" cy="-3" r="3" fill="#c8e6b1"/>
+    </g>
+    <g id="trees">
+      <use xlink:href="#tree"/><use xlink:href="#tree" x="22" y="0"/>
+      <use xlink:href="#tree" x="44"/><use xlink:href="#tree" x="66"/>
+    </g>
+    <g id="copse">
+      <use xlink:href="#tree" transform="translate(6 20) scale(.86)"/>
+      <use xlink:href="#tree" transform="translate(24 11) scale(1.35)"/>
+      <use xlink:href="#tree" transform="translate(8 0) scale(1.05)"/>
+      <use xlink:href="#tree" transform="translate(41 9) scale(.73)"/>
+      <use xlink:href="#tree" transform="translate(30 25) scale(.9)"/>
+    </g>
+    <g id="roof">
+      <path d="M0 0h75v36H0Z" fill="#93a4a3" transform="translate(3 5)" opacity=".25"/>
+      <path d="M0 0h75v36H0Z" fill="#d8c7b7" stroke="#bcad9b"/>
+      <path d="M0 0h75L57 18H18Z" fill="#f2dfc7"/>
+      <path d="M0 0v36l18-18Z" fill="#e9d1b8"/>
+      <path d="M75 0v36L57 18Z" fill="#cebaa8"/>
+      <path d="M15 18h45" stroke="#c9b29e" stroke-width="1.5"/>
+    </g>
+    <g id="lab">
+      <rect x="3" y="5" width="86" height="31" rx="3" fill="#92a5a1" opacity=".24"/>
+      <rect width="86" height="31" rx="3" fill="#e5e9ec" stroke="#b1c2c9"/>
+      <path d="M5 5h76v21H5Z" fill="#c3d1d6"/>
+      <path d="M14 9v13m8-13v13m8-13v13m8-13v13m8-13v13m8-13v13m8-13v13m8-13v13" stroke="#a7becb" stroke-width="5"/>
+    </g>
+    <path id="roads" d="M-20 113L397 1l296 0 168 16M-20 298L120 248Q144 239 170 239h145Q331 239 331 223v-91Q331 115 349 115h167M-30 452L162 420h178Q377 420 377 453v60M56 -22L85 87 113 220Q118 239 145 239M-20 376L199 313M190 -20L254 171Q262 198 289 198h320Q628 198 643 181l45-55 32-146M-40 229L322 118M213 511V257Q213 239 229 239M335 -10L392 78h187Q601 78 622 94l116 76 120 9M300 504V275Q300 239 334 239h125Q483 239 483 261v119Q483 399 507 399h160M483 288h120Q624 288 631 309l46 102M532 -20v264Q532 259 549 259h172Q734 259 737 274l21 101M685 496l110-406M104 496L-30 373"/>
+  </defs>
+  <path fill="url(#city)" d="M0 0h840v492H0z"/>
+  <path fill="#eaf0e5" d="M-12 302L155 240 112 95 400 0H702L769 212 685 446 239 479-8 452Z"/>
+  <path fill="#d3e7c3" d="M-30 147L138 103 165 164-20 226ZM245 165L205 61 327 28 365 88 326 116ZM-25 309Q52 227 152 261L197 402-14 453ZM233 264H312V404H234ZM598 4H708L680 96H641L598 69ZM514 329L595 294 660 411H508Z"/>
+  <path fill="#cde4c6" d="M825 61C726 91 716 314 569 361S253 359 177 498H895V86Z"/>
+  <path fill="none" stroke="#f7fbef" stroke-width="5" d="M825 89C746 101 717 324 574 374S279 367 193 514M195 87 299 408M477 85 264 405M1 317 88 444M739 219 569 390"/>
+  <path d="M875 58C735 93 776 315 601 379S317 366 245 501" fill="none" stroke="#94cfc9" stroke-width="41"/>
+  <path d="M875 58C735 93 776 315 601 379S317 366 245 501" fill="none" stroke="url(#ripples)" stroke-width="36"/>
+  <path fill="#d7eac8" d="M827 219L859 215V492H434L487 443Q602 450 671 403T827 219Z"/>
+  <use xlink:href="#roads" fill="none" stroke="#dbdfd9" stroke-width="15" stroke-linejoin="round"/>
+  <use xlink:href="#roads" fill="none" stroke="#fffefa" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M218 423h124m138-23h183M749 163l98 13" stroke="#e1e4dd" stroke-width="2" stroke-dasharray="8 6"/>
+  <g transform="translate(318 249)">
+    <rect width="146" height="154" rx="9" fill="#d0e6b6"/>
+    <rect x="18" y="19" width="110" height="115" rx="8" fill="#b4d89c"/>
+    <path d="m3 3 139 147m0-147L3 150M0 76h146M73 0v154M15 16h116v121H15Z" fill="none" stroke="#fff6d8" stroke-width="5"/>
+    <circle cx="73" cy="76" r="21" fill="#f7f6de"/>
+    <circle cx="73" cy="76" r="15" fill="#9ccdd7"/>
+    <use xlink:href="#trees" transform="translate(5 29) rotate(90) scale(.61 1)"/>
+    <use xlink:href="#trees" transform="translate(5 94) rotate(90) scale(.61 1)"/>
+    <use xlink:href="#trees" transform="translate(140 29) rotate(90) scale(.61 1)"/>
+    <use xlink:href="#trees" transform="translate(140 94) rotate(90) scale(.61 1)"/>
+    <use xlink:href="#trees" transform="translate(33 149) scale(1.24 1)"/>
+  </g>
+  <g transform="rotate(-16 124 133)">
+    <use xlink:href="#roof" transform="translate(90 111) scale(1.42 1.2)"/>
+    <path d="M97 154h91v15H97Z" fill="#f4f0df" stroke="#d4c3ab"/>
+    <path d="M102 158v12m12-12v12m12-12v12m12-12v12m12-12v12m12-12v12m12-12v12m10-12v12" stroke="#c2b29d" stroke-width="4"/>
+    <path d="M91 173h101m-105 4h109" stroke="#d8cdbc" stroke-width="3"/>
+    <use xlink:href="#trees" x="102" y="93"/>
+  </g>
+  <g transform="translate(31 283) rotate(-15 48 62)">
+    <rect width="87" height="120" rx="44" fill="#e8b7a4"/>
+    <rect x="5" y="5" width="77" height="110" rx="38" fill="none" stroke="#ffdecd" stroke-width="1.8"/>
+    <rect x="11" y="11" width="65" height="98" rx="32" fill="#b6d9a8"/>
+    <path d="M20 24H67V96H20Zm0 36h47M34 24v11h19V24M34 96V85h19v11" fill="none" stroke="white" stroke-width="1.8"/>
+    <circle cx="43.5" cy="60" r="9" stroke="white" stroke-width="1.8" fill="none"/>
+  </g>
+  <g fill="#bdd1c6" stroke="#fff" stroke-width="2" transform="rotate(-16 165 288)">
+    <path d="M126 266h66v24H126Zm0 28h66v24H126Zm33-28v52"/>
+  </g>
+  <use xlink:href="#roof" transform="translate(400 21) scale(.47 1.28)"/>
+  <use xlink:href="#roof" transform="translate(462 21) scale(.47 1.28)"/>
+  <use xlink:href="#roof" transform="translate(400 12) scale(1.31 .48)"/>
+  <use xlink:href="#trees" x="355" y="95"/>
+  <use xlink:href="#trees" x="444" y="95"/>
+  <use xlink:href="#trees" x="345" y="213"/>
+  <use xlink:href="#trees" x="419" y="213"/>
+  <use xlink:href="#trees" transform="translate(506 139) rotate(90) scale(.62 .8)"/>
+  <use xlink:href="#lab" transform="translate(696 39) rotate(12)"/>
+  <use xlink:href="#lab" transform="translate(731 68) rotate(12) scale(.58 1.5)"/>
+  <use xlink:href="#lab" transform="translate(546 131) scale(.89 1.35)"/>
+  <use xlink:href="#lab" transform="translate(558 213) scale(1.1 .88)"/>
+  <use xlink:href="#lab" transform="translate(311 258) rotate(90) scale(.92 .69)"/>
+  <use xlink:href="#roof" transform="translate(361 154) scale(1.68 .77)"/>
+  <use xlink:href="#roof" transform="translate(198 167) rotate(-16) scale(.55 1.6)"/>
+  <use xlink:href="#roof" transform="translate(236 368) scale(.6 .75)"/>
+  <use xlink:href="#roof" transform="translate(496 361) rotate(-14) scale(.9 .74)"/>
+  <use xlink:href="#roof" transform="translate(749 363) rotate(-18) scale(.93 1.6)"/>
+  <g transform="translate(678 300) rotate(-18)">
+    <circle cx="4" cy="4" r="32" fill="#93a4a3" opacity=".24"/>
+    <rect x="-36" y="-18" width="70" height="38" fill="#edd9b7" stroke="#cdbca6"/>
+    <circle r="28" fill="#fdf7e5" stroke="#d7cbb4" stroke-width="4"/>
+    <circle r="16" fill="#c5d6de" stroke="#dfdacd" stroke-width="4"/>
+  </g>
+  <use xlink:href="#copse" x="4" y="160"/>
+  <use xlink:href="#copse" x="40" y="136"/>
+  <use xlink:href="#copse" x="257" y="78"/>
+  <use xlink:href="#copse" x="300" y="40"/>
+  <use xlink:href="#copse" x="446" y="121"/>
+  <use xlink:href="#copse" x="237" y="322"/>
+  <use xlink:href="#copse" x="116" y="391"/>
+  <use xlink:href="#copse" x="183" y="444"/>
+  <use xlink:href="#copse" x="546" y="295"/>
+  <use xlink:href="#copse" x="768" y="399"/>
+  <use xlink:href="#copse" x="711" y="208"/>
+  <use xlink:href="#copse" x="464" y="454"/>
+  <use xlink:href="#copse" x="94" y="240"/>
+  <use xlink:href="#copse" x="604" y="34"/>
+  <use xlink:href="#copse" x="402" y="464"/>
+  <use xlink:href="#copse" x="757" y="440"/>
+</svg>

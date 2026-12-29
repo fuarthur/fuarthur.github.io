@@ -1,0 +1,317 @@
+.world-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.world {
+  --ink: #141536;
+  --cream: #fffae8;
+  --light: #ffd56f;
+  --aqua: #8deaf1;
+  position: absolute;
+  inset: 0;
+  padding-block: var(--bar, 86px) var(--foot, 70px);
+  overflow: clip;
+  color: var(--cream);
+  line-height: 1.4;
+}
+.world-plate, .world-plate::after, .world-art, .world-art > * {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.world-plate {
+  z-index: 0;
+  background: url("./dust.svg"), linear-gradient(#071a56, #122e83 54%, #3d57ac 79%);
+}
+.world-plate::after {
+  content: "";
+  background:
+    linear-gradient(#090f393d, transparent 24%, transparent 72%, #0e123ca8),
+    radial-gradient(ellipse 52% 60% at 14% 46%, #0b114780, #0b11474a 59%, transparent);
+}
+.world-art {
+  inset: auto;
+  aspect-ratio: 1672/941;
+  mask-image: linear-gradient(transparent, black 9%);
+}
+.world-art > * {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.world-wide .world-art {
+  mask-image: linear-gradient(to right, transparent, black 26%), linear-gradient(transparent, black 9%);
+  mask-composite: intersect;
+}
+.world-hero {
+  position: absolute;
+  z-index: 2;
+  left: max(7.2%, calc((100% - 194dvh) / 2));
+  width: min(35vw, 69dvh, 780px);
+  line-height: 1.16;
+  text-shadow: 0 2px 5px #0b103d88;
+  pointer-events: none;
+}
+.world-hello {
+  font-size: clamp(20px, min(2.25vw, 4.3dvh), 46px);
+  font-weight: 680;
+  margin: 0 0 clamp(7px, min(1.2vw, 2dvh), 26px) 0;
+  letter-spacing: -.035em;
+}
+.world-title { margin: 0; line-height: 1; }
+.world-spoken {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.world-title svg {
+  display: block;
+  width: 102%;
+  height: auto;
+  margin-left: -1%;
+  filter: drop-shadow(0 6px 3px #11123844);
+}
+.world-intro {
+  font-size: clamp(14px, min(1.7vw, 3.35dvh), 32px);
+  letter-spacing: -.015em;
+  font-weight: 535;
+  color: #fffdf3;
+  line-height: 1.4;
+  margin: clamp(12px, min(2vw, 3.1dvh), 45px) 0 clamp(19px, min(2.8vw, 4.6dvh), 56px);
+}
+.world-intro span { display: block; }
+.world button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  background: none;
+  cursor: pointer;
+}
+.world button:focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: 3px;
+}
+.world .world-start {
+  position: relative;
+  isolation: isolate;
+  margin: 0 0 0 3px;
+  width: fit-content;
+  min-height: clamp(44px, min(4.28vw, 7.5dvh), 74px);
+  display: inline-flex;
+  align-items: center;
+  gap: .8em;
+  color: var(--ink);
+  font-size: clamp(16px, min(1.46vw, 3.04dvh), 28px);
+  font-weight: 810;
+  letter-spacing: -.024em;
+  padding: 0 clamp(18px, 2.25vw, 44px);
+  filter: drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink))
+          drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink));
+}
+.world-start::before, .world-start::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));
+}
+.world-start::before {
+  transform: translateY(6px);
+  background: #e78151;
+}
+.world-start::after { background: linear-gradient(#fff3b7 0 4px, #ffdf85 4px, #ffca63); }
+.world-start:where(:hover, :focus-visible)::after { background: linear-gradient(#fffbc2 0 4px, #ffeba8 4px, var(--light)); }
+.world .world-start:focus-visible { outline-offset: 9px; }
+.world-start:active { transform: translateY(4px); }
+.world-start:active::before { transform: translateY(2px); }
+.world-triangle {
+  width: .8em;
+  height: .8em;
+  background: currentColor;
+  clip-path: polygon(0 0,25% 0,25% 13%,50% 13%,50% 25%,75% 25%,75% 38%,100% 38%,100% 62%,75% 62%,75% 75%,50% 75%,50% 87%,25% 87%,25% 100%,0 100%);
+}
+.world-stop, .world-secret {
+  width: clamp(46px, 4.5vw, 78px);
+  aspect-ratio: 1;
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  z-index: 2;
+}
+.world-stop { z-index: 3; }
+.world-gem {
+  grid-area: 1 / 1;
+  width: 68%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #3621469c;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #fffdda, 0 1px 4px 1px #141536aa, 0 0 19px 2px #ffba3cb5;
+}
+.world-gem.world-charted {
+  background: radial-gradient(closest-side, #282052 84%, transparent 86%),
+              conic-gradient(var(--aqua) var(--progress), #534b80 0);
+}
+.world-gem::before, .world-gem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #fff9d2;
+  opacity: 0;
+}
+.world-star {
+  width: 84%;
+  aspect-ratio: 1;
+  background: url("./star.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px #51122caa);
+}
+.world-bound .world-gem,
+.world-stop:is(:hover,:focus-visible) .world-gem {
+  transform: scale(1.17);
+  background: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--light), 0 0 23px #ffdc4e;
+}
+.world-done .world-gem {
+  background: #18235a;
+  box-shadow: inset 0 0 0 2px #a0f6ff, 0 1px 4px #141536;
+}
+.world-done .world-star {
+  width: 56%;
+  background: var(--aqua);
+  clip-path: polygon(0% 44%,12% 44%,12% 55%,23% 55%,23% 67%,34% 67%,34% 56%,45% 56%,45% 45%,56% 45%,56% 34%,67% 34%,67% 23%,78% 23%,78% 12%,100% 12%,100% 34%,90% 34%,90% 45%,79% 45%,79% 56%,68% 56%,68% 67%,57% 67%,57% 78%,46% 78%,46% 89%,22% 89%,22% 78%,11% 78%,11% 67%,0 67%);
+}
+.world-tip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: calc(-50% + var(--shift)) 0;
+  width: max-content;
+  max-width: 170px;
+  padding: .42em .88em;
+  border-radius: 7px;
+  box-shadow: 0 3px 0 #101639;
+  background: #fff5d8;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 745;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.28;
+  white-space: pre;
+  opacity: 0;
+  pointer-events: none;
+}
+.world-below .world-tip { top: 100%; bottom: auto; }
+.world-stop:where(:hover,:focus-visible) { z-index: 5; }
+.world-stop:where(:hover,:focus-visible) .world-tip { opacity: 1; }
+.world[aria-busy] .world-tip { opacity: 0; }
+.world .world-secret:where(:hover,:focus-visible) {
+  background: radial-gradient(#ffdd7342 12%, transparent 70%);
+}
+.world .world-secret[data-secret="flight"] {
+  width: clamp(76px, min(9.4vw, 17dvh), 164px);
+  min-height: 44px;
+  aspect-ratio: auto;
+  z-index: 3;
+  border-radius: 12px;
+  filter: drop-shadow(0 3px 2px #0d174880);
+}
+.world-secret:is(:hover,:focus-visible) .sky-pilot { transform: rotate(-8deg); }
+.world .world-secret.world-away[data-secret] { z-index: 6; }
+.world-secret.world-away .sky-pilot { transform: none; }
+.world-path {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.world-path polyline {
+  fill: none;
+  stroke: #fffcc8;
+  stroke-dasharray: 2 9;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 1px #101632);
+  transition: opacity .12s ease;
+}
+.world-stacked .world-plate::after {
+  background: linear-gradient(#06113a48 0%, transparent 56%, transparent 76%, #0b1744a3);
+}
+.world-stacked .world-hero {
+  width: min(88vw, max(270px, 57dvh), 570px);
+  left: 50%;
+  translate: -50% 0;
+  text-align: center;
+}
+.world-stacked .world-hello {
+  font-size: clamp(18px, 3dvh, 32px);
+  margin-bottom: clamp(7px, 1.4dvh, 18px);
+}
+.world-stacked .world-intro {
+  font-size: clamp(15px, min(4.7vw, 2.35dvh), 24px);
+  margin: clamp(11px, 1.8dvh, 24px) 0 clamp(17px, 2.85dvh, 34px);
+  line-height: 1.3;
+}
+.world-stacked .world-start { min-height: clamp(44px, 5.6dvh, 62px); font-size: clamp(16px, 2.16dvh, 24px); margin: 0; }
+.world-stacked .world-secret[data-secret="flight"] { width: clamp(68px, 19vw, 110px); }
+@media (min-width: 560px) and (max-width: 700px) {
+  .world:not(.world-stacked) .world-hero {
+    left: 4.3%;
+    width: 38%;
+  }
+  .world:not(.world-stacked) .world-secret[data-secret="flight"] { width: 68px; }
+}
+@media (max-width: 559px) and (max-height: 479px) {
+  .world-scroll {
+    inset: var(--bar, 54px) 0 var(--foot, 50px);
+    overflow-y: auto;
+  }
+  .world {
+    padding-block: 0;
+    min-height: 430px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .world-start { transition: transform .14s; }
+  .world-start:hover:not(:active) { transform: translateY(-2px); }
+  .world-gem { transition: transform .17s; }
+  .world-tip { transition: opacity .14s; }
+  .world-stop:not(.world-done) .world-gem::before { animation: world-wave 4.2s ease-out infinite; }
+  .world-stop[data-stop="scope"] .world-gem::before { animation-delay: -1s; }
+  .world-stop[data-stop="hall"] .world-gem::before { animation-delay: -2s; }
+  .world-stop[data-stop="mill"] .world-gem::before { animation-delay: -3s; }
+  .world-secret:not(.world-away) .sky-pilot { animation: world-idle 5s ease-in-out infinite; }
+  .world-stop.world-arrive .world-gem::after { animation: world-flash .14s linear forwards; }
+}
+.world[data-still] *, .world[data-still] *::before, .world[data-still] *::after,
+[data-still] .world *, [data-still] .world *::before, [data-still] .world *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@keyframes world-wave {
+  0%, 20% { transform: scale(1); opacity: 0; }
+  24% { opacity: .56; }
+  60%, 100% { transform: scale(1.72); opacity: 0; }
+}
+@keyframes world-idle {
+  0%, 100% { translate: 0 -4%; rotate: -2deg; }
+  50% { translate: 0 4%; rotate: 2deg; }
+}
+@keyframes world-flash {
+  from { opacity: 1; box-shadow: 0 0 10px 6px white; }
+  to { opacity: 0; transform: scale(2); box-shadow: 0 0 47px 24px var(--light); }
+}

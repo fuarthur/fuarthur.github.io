@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Discussion Search</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 16 16" fill="currentColor">
+    <path d="M7 0h2v2h1v3h5v2h-1v1h-1v1h-1v3h1v3h-2v-1H9v-1H7v1H5v1H3v-3h1V9H3V8H2V7H1V5h5V2h1z"/>
+    <path fill="#fff9e8" d="M7 4h1v3H4V6h3z"/>
+  </symbol>
+  <symbol id="bird" viewBox="0 0 22 16" fill="currentColor" shape-rendering="crispEdges">
+    <path d="M2 4h4v1h3V3h2V1h6v1h2v2h1v5h-1v2h-2v2h-3v1H7v-1H5v-2H1V9h3V7H2z"/>
+    <path fill="#fff9e8" d="M11 10h2V8h2V7h4v3h-2v2h-3v1H9v-1h2z"/>
+    <path fill="#12132c" d="M16 4h2v3h-2zM0 5h4v1H0zM5 8h5v1H5zM7 9h5v1H7zM12 8h1v1h-1z" />
+    <path fill="#fff9e8" d="M16 4h1v1h-1zM10 4h1v1h-1zM11 3h2v1h-2z" />
+    <path fill="#ffa555" d="M19 6h3v2h-3zM19 8h2v1h-2zM8 14h2v1H8zM13 14h2v1h-2z"/>
+  </symbol>
+</svg>
+<main>
+  <header>
+    <h1 id="heading"></h1>
+    <button type="button" id="reset">
+      <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 9a6.7 6.7 0 1 1 1.2 5M3.5 4v5h5"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <div class="challenge">
+    <div class="query">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+      <h2 id="question"></h2>
+    </div>
+    <div class="rounds" role="group" id="rounds">
+      <button type="button">1</button>
+      <button type="button">2</button>
+      <button type="button">3</button>
+    </div>
+  </div>
+  <section class="board">
+    <fieldset id="methods">
+      <legend class="sr"></legend>
+      <label><input type="radio" value="words" name="method"><span></span></label>
+      <label><input type="radio" value="meaning" name="method"><span></span></label>
+      <label><input type="radio" value="both" name="method"><span></span></label>
+    </fieldset>
+    <div class="labels" aria-hidden="true"><span id="posts"></span><span id="score"></span></div>
+    <div id="chart" aria-hidden="true">
+      <svg id="paths" viewBox="0 0 300 400" preserveAspectRatio="none"></svg>
+      <div class="birds"></div>
+      <div class="sparkles"></div>
+    </div>
+    <ol id="results"></ol>
+  </section>
+  <div class="feedback">
+    <div id="outcome" role="status" aria-atomic="true">
+      <strong id="status"></strong>
+      <span id="clue"></span>
+    </div>
+    <button type="button" id="next">
+      <span></span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg>
+    </button>
+  </div>
+  <p id="scope"></p>
+</main>
+</body>
+</html>

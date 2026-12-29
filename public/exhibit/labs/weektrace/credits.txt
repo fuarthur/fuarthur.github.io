@@ -1,0 +1,9 @@
+OULAD data attribution
+
+Open University Learning Analytics Dataset, J. Kuzilek, M. Hlosta and Z. Zdrahal (2015).
+UCI Machine Learning Repository. DOI 10.24432/C5KK69.
+Source: https://doi.org/10.24432/C5KK69
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The demo uses derived daily totals and forecasts. Missing course days count as zero.

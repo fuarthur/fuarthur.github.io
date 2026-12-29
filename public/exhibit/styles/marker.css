@@ -1,0 +1,13 @@
+[data-campus-hint] {
+  outline: 3px solid #241448 !important;
+  outline-offset: 4px !important;
+  box-shadow:
+    0 0 0 6px #ffc83a,
+    inset 0 0 0 2px #ffc83a !important;
+  scroll-margin: 16px !important;
+}
+@media (forced-colors: active) {
+  [data-campus-hint] {
+    outline-color: Highlight !important;
+  }
+}

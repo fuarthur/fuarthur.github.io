@@ -1,0 +1,318 @@
+:root {
+  --arcade-bg: #fff2d5;
+}
+
+.arc-room {
+  --arc-ink: #222044;
+  --arc-sun: #ffce45;
+  container: arcade / size;
+  height: 100%;
+  color: var(--arc-ink);
+  background: var(--arcade-bg);
+  font-weight: 550;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.arc-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100%;
+  width: min(88%, 1560px);
+  grid-template-columns: 47% 53%;
+  align-items: center;
+  margin: auto;
+}
+
+.arc-scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50cqw);
+  opacity: .45;
+  pointer-events: none;
+  background-image: radial-gradient(#efb35f .82px, transparent 1px);
+  background-size: 8px 8px;
+  mask-image: radial-gradient(ellipse at 95% 55%, black 6%, transparent 68%),
+              radial-gradient(ellipse at 0 78%, black, transparent 36%);
+}
+
+.arc-room .arc-sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.arc-room :is(h1, p, button) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  line-height: inherit;
+}
+
+.arc-room button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-weight: 800;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.arc-room button:focus-visible {
+  box-shadow: 0 0 0 5px #fff9ed;
+  outline: 3px solid #1849b2;
+  outline-offset: 4px;
+}
+
+.arc-copy {
+  z-index: 1;
+  padding-inline: 5% 2%;
+}
+
+.arc-intro h1 {
+  line-height: 0;
+}
+
+.arc-wordmark {
+  display: block;
+  width: min(98%, 65cqh, 550px);
+  margin-left: -2%;
+  transform: rotate(-5deg);
+  overflow: visible;
+}
+
+.arc-room:lang(zh) .arc-wordmark {
+  width: min(95%, 64cqh, 540px);
+}
+
+.arc-copy p {
+  max-width: 23em;
+  font-size: clamp(18px, min(1.65cqw, 3.8cqh), 27px);
+  line-height: 1.42;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+
+.arc-intro p {
+  margin: clamp(12px, 3.1cqh, 28px) 0 0;
+  max-width: 18.8em;
+  text-wrap: balance;
+}
+
+.arc-copy .arc-key {
+  color: var(--arc-ink);
+  font-size: clamp(19px, min(1.7cqw, 3.8cqh), 27px);
+  gap: .5em;
+  padding: .68em 1.3em;
+  min-height: 44px;
+  border: 3px solid var(--arc-ink);
+  box-shadow: 0 6px var(--arc-ink), inset 0 3px #ffe3ae, inset 0 -4px #e9a02b;
+  border-radius: 100px;
+  background: var(--arc-sun);
+  transition: box-shadow .15s, transform .15s;
+  line-height: 1.25;
+}
+
+.arc-intro .arc-grab {
+  margin-top: clamp(22px, 4.7cqh, 52px);
+}
+
+.arc-key svg {width: 1.15em}
+.arc-grab svg {width: 1.4em}
+
+@media (hover: hover) {
+  .arc-copy .arc-key:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px var(--arc-ink), inset 0 3px #ffe3ae, inset 0 -4px #e9a02b;
+  }
+
+  .arc-result :is(.arc-reset, .arc-details):hover {color: #9c301f}
+}
+
+.arc-copy .arc-key:is(:active, [aria-disabled="true"]) {
+  transform: translateY(5px);
+  box-shadow: 0 1px var(--arc-ink), inset 0 3px #ffe3ae, inset 0 -4px #e9a02b;
+}
+
+.arc-machine {
+  position: relative;
+  width: min(100%, max(240px, 81cqh));
+  aspect-ratio: 620 / 740;
+  margin: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.arc-machine::before {
+  content: "";
+  position: absolute;
+  inset: 4% -2.5% 6%;
+  border-radius: 59% 43% 49% 42% / 51% 50% 58% 43%;
+  background: #ffdc72;
+  z-index: -1;
+}
+
+.arc-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.arc-machine button {
+  position: absolute;
+  display: block;
+  padding: 0;
+  transform: translate(-50%, -50%);
+}
+
+.arc-machine .arc-pick {
+  width: 15.2%;
+  height: 9.2%;
+  border-radius: 48%;
+}
+
+.arc-pile .arc-pick:nth-child(-n+3) {width: 18%; height: 11%; margin-top: -2%}
+.arc-pile .arc-pick:nth-child(n+8) {width: 17%; height: 9.2%}
+.arc-machine .arc-return {width: 61%; height: 38%; left: 48%; top: 41%}
+.arc-machine .arc-prev {width: 13%; height: 12%; left: 15%; top: 65.7%}
+.arc-machine .arc-next {width: 13%; height: 10.3%; left: 28%; top: 66.6%}
+.arc-machine .arc-go {width: 21%; height: 10%; left: 72%; top: 67%}
+
+.arc-machine .arc-pick:focus-visible {
+  box-shadow: 0 0 0 3px #fff7de;
+  outline: 3px dashed var(--arc-ink);
+  outline-offset: 3px;
+}
+
+.arc-toy {
+  transition: transform .18s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.arc-aim .arc-toy {transform: translateY(-6px) rotate(4deg); filter: drop-shadow(0 -3px 0 #ffcb26) drop-shadow(0 3px 0 #ffcb26)}
+.arc-aim .arc-blush {opacity: 1}
+.arc-mark {visibility: hidden}
+.arc-seen .arc-mark {visibility: visible}
+.arc-art [visibility="hidden"] .arc-mark {visibility: hidden}
+.arc-room[data-phase="grabbing"] button {cursor: progress}
+.arc-machine #arc-gokey {transition: transform .1s}
+.arc-machine:has(.arc-go:active) #arc-gokey,
+.arc-room[data-phase="grabbing"] #arc-gokey {transform: translateY(6px)}
+.arc-eyes {transform-origin: center; transform-box: fill-box}
+.arc-aim .arc-eyes {animation: arc-blink .33s ease}
+.arc-bulb {animation: arc-light .46s ease calc(.12s + var(--arc-step) * .08s)}
+
+.arc-result {
+  animation: arc-pop .32s cubic-bezier(.23, 1.25, .4, 1);
+}
+
+.arc-result h1 {
+  font: inherit;
+  font-size: clamp(36px, min(5.2cqw, 10cqh), 82px);
+  line-height: 1.03;
+  font-weight: 820;
+  letter-spacing: -.034em;
+  margin-bottom: .36em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.arc-result .arc-hook {font-weight: 760; text-wrap: balance}
+.arc-result .arc-summary {margin-top: .75em; font-size: clamp(17px, 1.46cqw, 23px)}
+.arc-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 8px 1.3em; margin-top: clamp(22px, 4cqh, 42px)}
+.arc-actions .arc-play {font-size: clamp(17px, 1.48cqw, 23px); padding-inline: 1.08em}
+.arc-result :is(.arc-reset, .arc-details) {
+  min-height: 44px;
+  font-size: clamp(16px, 1.32cqw, 21px);
+  gap: .5em;
+  border-radius: 7px;
+}
+.arc-result .arc-details {text-decoration: underline; text-underline-offset: .28em}
+.arc-result .arc-reset {margin-bottom: clamp(8px, 2cqh, 20px)}
+.arc-reset svg {width: 1.2em}
+
+@keyframes arc-pop {
+  from {opacity: .2; transform: scale(.9) rotate(-2deg)}
+  to {opacity: 1; transform: none}
+}
+
+@keyframes arc-light {
+  50% {filter: brightness(1.65) drop-shadow(0 0 5px #ffb747)}
+}
+
+@keyframes arc-blink {
+  0%, 38%, 100% {transform: scaleY(1)}
+  18% {transform: scaleY(.07)}
+}
+
+@container arcade (width <= 950px) {
+  .arc-scene {width: 93%; grid-template-columns: 49% 51%}
+  .arc-copy {padding-inline: 2% 1%}
+  .arc-actions {gap: 10px 14px}
+  .arc-actions .arc-play {font-size: 16px; padding-inline: 1em}
+  .arc-actions .arc-details {font-size: 15px}
+}
+
+@container arcade (height < 490px) {
+  .arc-copy p {font-size: 16px}
+  .arc-copy .arc-key {font-size: 16px; padding: .45em .96em; box-shadow: 0 4px var(--arc-ink), inset 0 3px #ffe3ae, inset 0 -3px #e9a02b}
+  .arc-result .arc-summary {display: none}
+  .arc-result .arc-reset {margin-bottom: 4px}
+  .arc-result h1 {font-size: 32px}
+  .arc-actions {margin-top: 14px}
+}
+
+@container arcade (aspect-ratio < 1/1) or (width < 540px) {
+  .arc-scene {width: 100%; grid-template-columns: 100%; align-content: center; gap: min(12px, 1cqh); padding-block: 6px}
+  .arc-copy {padding-inline: 12px; text-align: center}
+  .arc-wordmark, .arc-room:lang(zh) .arc-wordmark {width: min(66cqw, 32cqh, 350px); margin-inline: auto}
+  .arc-room:lang(zh) .arc-wordmark {width: min(64cqw, 35cqh, 380px)}
+  .arc-copy p {margin-inline: auto; text-wrap: balance; font-size: clamp(16px, 4.3cqw, 21px); line-height: 1.35}
+  .arc-intro p {margin-top: min(11px, 1.4cqh)}
+  .arc-copy .arc-grab {margin-top: min(17px, 2.2cqh); padding: .45em 1.08em; font-size: clamp(17px, 4.5cqw, 21px); box-shadow: 0 4px var(--arc-ink), inset 0 3px #ffe3ae, inset 0 -3px #e9a02b}
+  .arc-machine {width: min(93cqw, max(246px, 53cqh))}
+  .arc-result h1 {font-size: clamp(27px, 8.8cqw, 49px); margin: 0 auto .26em; max-width: 16ch}
+  .arc-result .arc-summary {display: none}
+  .arc-actions {margin-top: min(18px, 2.4cqh); justify-content: center}
+  .arc-result .arc-reset {margin-bottom: 2px; min-height: 38px}
+}
+
+@container arcade (height <= 555px) and (width < 540px) {
+  .arc-wordmark, .arc-room:lang(zh) .arc-wordmark {width: min(55cqw, 28cqh)}
+  .arc-room:lang(zh) .arc-wordmark {width: min(60cqw, 32cqh)}
+  .arc-machine {width: min(93cqw, max(238px, 51cqh))}
+  .arc-result .arc-reset {min-height: 35px; font-size: 15px}
+  .arc-intro p {margin-top: 4px}
+  .arc-intro .arc-grab {margin-top: 9px}
+  .arc-copy p {font-size: 15px}
+  .arc-copy .arc-actions {margin-top: 10px}
+}
+
+@container arcade (height < 285px) and (width >= 540px) {
+  .arc-intro .arc-grab {margin-top: 10px}
+  .arc-copy p {font-size: 15px}
+  .arc-wordmark, .arc-room:lang(zh) .arc-wordmark {width: min(83%, 62cqh)}
+  .arc-machine {width: min(100%, max(219px, 82cqh))}
+  .arc-result .arc-reset {min-height: 33px}
+  .arc-actions {gap: 5px 12px; margin-top: 8px}
+  .arc-result h1 {font-size: 26px}
+  .arc-actions .arc-play {padding-inline: .6em}
+}
+
+.arc-room:is(.arc-still, .arc-restored) *,
+.arc-room:is(.arc-still, .arc-restored) *::before {
+  animation: none !important;
+  transition: none !important;
+}

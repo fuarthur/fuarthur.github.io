@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152e">
+  <title>OtherWise</title>
+  <link rel="icon" href="./stars.png">
+  <link rel="stylesheet" href="./graph.css">
+  <script type="module" src="./graph.js"></script>
+</head>
+<body>
+  <noscript><p>Turn on JavaScript to try the topic map. 请启用 JavaScript 体验话题路线图。</p></noscript>
+  <main hidden>
+    <header>
+      <h1></h1>
+      <button type="button" id="reset">
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v5h5M3.3 7.1A6.5 6.5 0 1 1 5 14"/>
+        </svg>
+        <span></span>
+      </button>
+      <p id="hint"></p>
+    </header>
+
+    <section class="sky" aria-describedby="hint">
+      <svg class="skyline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <g id="field"></g>
+        <g id="edges"></g>
+        <path id="track" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div id="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="topics" aria-hidden="true"></div>
+      <div id="numbers"></div>
+      <button type="button" id="shortcut">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path d="M11 1h4v2h3v3h2v5h-2v3h-3v2h-4v-2h4v-3h2V7h-2V5h-4V3ZM2 11h2V8h3V6h4v2H7v3H5v4h2v2h4v2h-1v2H7v-2H4v-3H2Z" fill="currentColor"/>
+          <path d="M10 8h2v2h2v2h-2v2h-2v-2H8v-2h2Z" fill="currentColor"/>
+        </svg>
+        <span></span>
+      </button>
+    </section>
+    <footer>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <div class="result">
+          <strong id="itinerary"></strong>
+          <span id="score"></span>
+        </div>
+        <p id="reason"></p>
+      </div>
+      <p id="scope"></p>
+    </footer>
+  </main>
+</body>
+</html>

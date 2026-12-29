@@ -1,0 +1,22 @@
+[
+  {
+    "source": "morning.csv", "line": 6, "trip": "R105",
+    "field": "origin", "observed": "L1B", "value": "LIB",
+    "detail": "The bike’s unlock log places it at Library (LIB)."
+  },
+  {
+    "source": "morning.csv", "line": 9, "trip": "R107",
+    "field": "end", "observed": "08:08", "value": "09:08",
+    "detail": "The return receipt shows 09:08, after the 08:54 departure."
+  },
+  {
+    "source": "morning.csv", "line": 12, "trip": "R110",
+    "field": "destination", "observed": "QUD", "value": "QUAD",
+    "detail": "The return log lists Main Quad (QUAD) for this bike."
+  },
+  {
+    "source": "late.csv", "line": 5, "trip": "R114",
+    "field": "end", "observed": "09:6O", "value": "09:40",
+    "detail": "The Library dock recorded the return at 09:40."
+  }
+]

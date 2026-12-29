@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f6fa">
+  <meta name="description" content="Find the delay in a library request. Replay real local OpenTelemetry traces, inspect a retry and compare the result with a shorter wait.">
+  <title>TraceTide | Library hold investigation</title>
+
+
+
+
+
+
+
+
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site">
+    <div class="brand"><img src="./mark.svg" alt="" width="36" height="36">TraceTide</div>
+    <nav aria-label="Resources">
+      <button id="guide" hidden>
+        <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M8 7.5a2.2 2.2 0 1 1 3 2L10 11m0 2.7v.1"/></svg>
+        <span>Trace guide</span>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" role="status" hidden>Loading the recorded requests…</div>
+    <noscript>Enable JavaScript and reload to inspect the five recordings.</noscript>
+    <section id="failure" hidden>
+      <h1>The recordings could not load</h1>
+      <p>Check your connection, then reopen the demo.</p>
+      <a href="./">Try again</a>
+    </section>
+    <div id="lab" hidden>
+      <div class="intro">
+        <div>
+          <h1 id="title"></h1>
+          <p>Replay a recorded library request. The catalog and inventory checks run in parallel.</p>
+        </div>
+        <button id="reset">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3v5h5M3 8a7 7 0 1 1 .6 6"/></svg>
+          Reset
+        </button>
+      </div>
+      <div class="cases" role="group" aria-label="Recorded requests" id="cases"></div>
+      <div class="workspace">
+        <section aria-labelledby="waterfall-heading" class="waterfall">
+          <div class="chart-top">
+            <h2 id="waterfall-heading">Request timeline</h2>
+            <span id="outcome"></span>
+            <button id="expand" aria-pressed="false" aria-controls="rows"></button>
+          </div>
+          <div class="axis" aria-hidden="true">
+            <span>Operation</span>
+            <span id="ticks"></span>
+            <span>Duration</span>
+          </div>
+          <div class="plot">
+            <div id="rows">
+              <div id="selection" hidden aria-live="polite"></div>
+            </div>
+            <div id="playhead" aria-hidden="true" hidden></div>
+          </div>
+          <div class="scrub">
+            <button id="replay">
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3.5l11 6.5-11 6.5Z"/></svg>
+              <span>Replay</span>
+            </button>
+            <input type="range" id="scrubber" aria-describedby="clock-note" aria-label="Move through the recorded request" min="0" max="1000" step="1" value="1000">
+            <output id="elapsed" for="scrubber" aria-live="off"></output>
+          </div>
+          <p id="clock-note">Drag to inspect the steps. Replay stretches this request to four seconds.</p>
+        </section>
+        <aside aria-label="Investigate the delay">
+          <section class="exercise" aria-labelledby="question">
+            <h2 id="question">Which lookup finished last?</h2>
+            <div class="answers" role="group" aria-labelledby="question">
+              <button data-answer="catalog"><span class="cat dot"></span>Catalog</button>
+              <button data-answer="inventory"><span class="inv dot"></span>Inventory</button>
+            </div>
+            <div id="result" aria-live="polite"></div>
+          </section>
+          <section class="compare" aria-labelledby="compare-title">
+            <h2 id="compare-title">Compare recordings</h2>
+            <label for="reference">Reference</label>
+            <select id="reference"></select>
+            <div class="key" aria-hidden="true"><span>Selected</span><span>Reference</span></div>
+            <div id="diffs" aria-live="polite"></div>
+            <p id="conclusion"></p>
+          </section>
+        </aside>
+      </div>
+      <div class="details">
+        <p><strong>Local OpenTelemetry recordings.</strong> Each case follows one HTTP request under controlled conditions.</p>
+        <button id="download">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+          Download trace JSON
+        </button>
+      </div>
+    </div>
+  </main>
+  <dialog id="help" aria-labelledby="help-title">
+    <form method="dialog">
+      <div class="heading">
+        <h2 id="help-title">How to read a trace</h2>
+        <button aria-label="Close guide" autofocus><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+      </div>
+      <p>A trace follows one request through multiple services. Each timed step is called a span.</p>
+      <h3>Follow the bars</h3>
+      <p>Each row starts when its operation begins. The width shows how long it runs. A row underneath can be part of the operation above it. Select any row for its timing and HTTP evidence.</p>
+      <h3>Read across, then down</h3>
+      <p>The library checks the book record in the catalog and looks for a copy in inventory. The gateway waits for both answers. Look for the bar that ends last. Adding both durations would count the time spent together twice.</p>
+      <h3>Check how much time a step adds</h3>
+      <p>Own time excludes child spans. Blocking time counts only the branch that finishes last, plus work outside the parallel checks. The gateway gets the brief gap before that branch starts.</p>
+      <h3>Compare the same failure</h3>
+      <p>In Slow hold and Shorter wait, the first inventory call returns HTTP 503. One recording uses a fixed delay. The other follows a shorter delay suggested by the local service. Compare the two recordings to see what changed.</p>
+      <p>These are recorded OpenTelemetry spans from local HTTP services. The demo replays those measurements in your browser. It never reserves a book.</p>
+      <button class="primary">Back to the traces</button>
+    </form>
+  </dialog>
+  <div class="sr" id="announce" aria-live="polite"></div>
+</body>
+</html>

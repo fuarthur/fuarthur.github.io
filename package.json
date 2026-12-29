@@ -1,0 +1,9 @@
+{
+  "name": "sky-campus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "start": "node serve.mjs"
+  }
+}

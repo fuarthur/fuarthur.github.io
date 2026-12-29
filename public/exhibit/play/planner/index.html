@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+  <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Make room for lab</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+    <div class="heading">
+        <h1 data-copy="title"></h1>
+        <button id="reset" type="button">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2v4h4M2.3 5.8A6 6 0 1 1 2.7 11"/></svg>
+            <span data-copy="reset"></span>
+        </button>
+    </div>
+    <p class="goal" data-copy="goal"></p>
+    <figure>
+        <figcaption>
+            <span id="total"></span>
+            <span data-copy="unit"></span>
+        </figcaption>
+        <svg class="scene" viewBox="0 0 360 84" aria-hidden="true" shape-rendering="crispEdges">
+            <defs>
+                <linearGradient id="dusk" x2="0" y2="1">
+                    <stop stop-color="#242c63"/><stop offset=".44" stop-color="#6655ab"/>
+                    <stop offset=".74" stop-color="#e68392"/><stop offset="1" stop-color="#ffc585"/>
+                </linearGradient>
+                <pattern id="ties" width="9" height="6" patternUnits="userSpaceOnUse" x="2" y="78">
+                    <path fill="#484775" d="M0 0h5v6H0z"/><path fill="#23264d" d="M0 1h5v2H0z"/>
+                </pattern>
+                <pattern id="windows" width="9" height="8" patternUnits="userSpaceOnUse">
+                    <path fill="#8b76b1" d="M1 0h2v3H1z"/><path fill="#fdc498" d="M5 0h2v3H5z"/>
+                </pattern>
+                <path id="spark" fill="#fff7cb" d="M0-3h1v2h1v1h2v1H2v1H1v2H0V2h-1V1h-2V0h2v-1h1z"/>
+                <g id="wheel">
+                    <path fill="#090f29" d="M-5-3h2v-2h6v2h2v6H3v2h-6V3h-2z"/>
+                    <path fill="#7f86b4" d="M-3-2h1v-1h4v1h1v4H2v1h-4V2h-1z"/>
+                    <path fill="#262b51" d="M-2-1h1v-1h2v1h1v2H1v1h-2V1h-1z"/>
+                </g>
+                <g id="frame">
+                    <path fill="#090f29" d="M0 31h60v6H0zM4 28h52v10H4z"/>
+                    <path fill="#6c6f9b" d="M0 32h60v2H0z"/>
+                    <use href="#wheel" x="12" y="39"/><use href="#wheel" x="47" y="39"/>
+                    <path fill="#393c67" d="M20 36h20v3H20z"/>
+                    <path fill="#090f29" d="M7 1h46v2h3v3h2v26h-3v3H5v-3H2V6h2V3h3z"/>
+                </g>
+                <g id="coach">
+                    <use href="#frame"/>
+                    <path fill="currentColor" d="M8 3h44v2h2v3h2v23h-3v2H7v-2H4V8h2V5h2z"/>
+                    <path fill="#fff9e8" opacity=".7" d="M8 3h43v2H8z"/>
+                    <path fill="#161c3d" d="M9 8h42v2h2v15h-2v2H9v-2H7V10h2z"/>
+                    <path fill="currentColor" opacity=".14" d="M9 11h42v12H9z"/>
+                    <path fill="#080b35" opacity=".3" d="M4 28h52v3H4zM8 31h44v2H8z"/>
+                    <path fill="#fcf1cd" d="M7 28h3v1H7zM50 28h3v1h-3z"/>
+                </g>
+                <g id="book">
+                    <path fill="currentColor" d="M18 10h7v1h3v1h4v-1h3v-1h7v2h2v13h-9v1H25v-1h-9V12h2z"/>
+                    <path fill="#fffae1" d="M19 10h6v1h3v1h1v11h-2v-1h-8zM41 10h-6v1h-3v1h-1v11h2v-1h8z"/>
+                    <path fill="#9d623c" d="M21 14h5v1h-5zM21 17h4v1h-4zM34 14h5v1h-5zM34 17h4v1h-4zM29 12h2v12h-2z"/>
+                    <path fill="#f07a63" d="M36 10h3v6h-1v-1h-1v1h-1z"/>
+                </g>
+                <g id="car-read" color="#ffce78"><use href="#coach"/><use href="#book"/></g>
+                <g id="car-lesson" color="#b9a5ff">
+                    <use href="#coach"/>
+                    <path fill="#9a80fa" d="M21 15h18v7h-3v2H24v-2h-3z"/>
+                    <path fill="#5942bd" d="M21 16h18v2h-3v1h-2v1h-8v-1h-2v-1h-3z"/>
+                    <path fill="#e7deff" d="M16 13h3v-1h3v-1h3v-1h3V9h4v1h3v1h3v1h3v1h3v2h-3v1h-3v1h-3v1h-3v1h-4v-1h-3v-1h-3v-1h-3v-1h-3z"/>
+                    <path fill="#6655b4" d="M29 13h3v1h6v1h4v1h-5v-1h-8z"/>
+                    <path fill="#ffce78" d="M41 15h2v6h1v3h-4v-3h1z"/>
+                </g>
+                <g id="car-held" color="#ffce78">
+                    <use href="#frame"/>
+                    <path fill="#45405d" d="M8 4h44v2h3v24h-3v2H8v-2H5V6h3z"/>
+                    <rect x="5" y="4" width="50" height="28" rx="4" stroke="#ffce78" stroke-dasharray="4 3" stroke-width="2" fill="none"/>
+                    <use href="#book" opacity=".8"/>
+                    <path fill="#fff5db" d="M42 19h6v1h1v1h1v6h-1v1h-1v1h-6v-1h-1v-1h-1v-6h1v-1h1z"/>
+                    <path fill="#2b2348" d="M44 21h2v3h2v1h-4z"/>
+                </g>
+                <g id="car-free">
+                    <use href="#frame"/>
+                    <path fill="#133447" d="M8 4h44v2h3v24h-3v2H8v-2H5V6h3z"/>
+                    <rect x="5" y="4" width="50" height="28" rx="4" stroke="#5cebd1" stroke-dasharray="4 3" stroke-width="2" fill="none"/>
+                    <path fill="#96f5dc" d="M28 11h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/>
+                </g>
+                <g id="car-lab" color="#5cebd1">
+                    <use href="#coach"/>
+                    <path fill="#ddfff8" d="M25 7h10v2h-1v6h1v2h2v2h2v2h1v4H20v-4h1v-2h2v-2h2v-2h1V9h-1z"/>
+                    <path fill="#1d5a60" d="M28 9h4v7h1v2h2v2h2v3H23v-3h2v-2h2v-2h1z"/>
+                    <path fill="#53ebc2" d="M27 16h2v1h5v2h1v1h2v3H23v-3h2v-2h2z"/>
+                    <path fill="#fffbe5" d="M27 19h2v2h-2zM31 15h1v1h-1zM34 21h1v1h-1z"/>
+                </g>
+            </defs>
+            <path fill="url(#dusk)" d="M0 0h360v84H0z"/>
+            <path fill="#fff6d9" d="M20 5h1v1h-1zM12 21h1v1h-1zM79 11h1v1h-1zM112 22h1v1h-1zM133 4h1v1h-1zM165 19h1v1h-1zM186 8h1v1h-1zM225 18h1v1h-1zM281 6h1v1h-1zM292 20h1v1h-1zM307 12h1v1h-1zM345 6h1v1h-1z"/>
+            <use href="#spark" x="9" y="12"/><use href="#spark" x="92" y="19"/>
+            <use href="#spark" x="151" y="13"/><use href="#spark" x="209" y="9"/>
+            <use href="#spark" x="270" y="15"/><use href="#spark" x="292" y="12"/>
+            <path fill="#ffecb2" d="M121 6h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1h-6v-1h-2v-2h-2v-2h-1v-6h1V9h2V7h2z"/>
+            <path fill="#ec9d99" d="M14 29h8v-3h8v-2h7v3h8v4H14zM67 34h8v-3h10v-2h9v3h7v2h8v2H67zM187 31h13v-3h9v-3h8v2h6v3h12v2h-48zM290 29h9v-2h8v-3h11v3h8v2h8v2h-44z"/>
+            <path fill="#a47cc2" d="M102 19h8v-2h9v2h7v2h-24zM229 17h11v-2h6v3h12v2h-29zM147 25h14v-2h10v-3h11v4h7v2h-42z"/>
+            <path fill="#543e85" d="M0 37h12v-3h7v6h15v5h31v-8h11v5h25v-7h15v6h12v-5h20v9h15v-7h23v-5h8v-2h7v6h12v4h21v-5h14v5h13v-7h24v-3h11v6h12v4h26v-6h8v-6h10v4h8v31H0z"/>
+            <path fill="#313263" d="M0 39h20v7h8V32h10v-9h3v-4h2v-4h2v-4h2V5h2v6h2v4h2v4h2v4h3v9h12v8h11v4h16v-6h21v6h23v-8h12v-6h13v4h4v7h24v-5h18v9h38v-3h12v-2h9v4h8v-7h14v7h12v-6h17v4h19v-6h19v32H0z"/>
+            <path fill="url(#windows)" d="M31 36h35v18H31zM97 40h18v17H97zM146 42h22v11h-22zM282 40h11v18h-11z"/>
+            <path fill="#fdc284" d="M47 10V6h7v2h-5v2zM45 23h6v1h1v1h1v5h-1v1h-1v1h-6v-1h-1v-1h-1v-5h1v-1h1z"/>
+            <path fill="#4b3967" d="M47 24h1v3h3v1h-4z"/>
+            <path fill="#263064" d="M218 47V33h4v-4h4v-5h3v-3h4v-2h5v-4h3v-4h4v3h-2v5h5v2h4v3h3v5h5v4h4v14z"/>
+            <path fill="#a198ce" d="M226 30v-4h3v-3h4v-2h5v-1h8v1h3v2h3v3h3v4z"/>
+            <path fill="#554e91" d="M240 20h5v2h3v4h2v4h-6v-5h-2v-3h-2z"/>
+            <path fill="#ffd38e" d="M231 32h3v4h-3zM238 32h3v4h-3zM245 32h3v4h-3z"/>
+            <path fill="#191d43" d="M0 55h360v29H0z"/>
+            <path fill="url(#ties)" d="M0 78h360v6H0z"/>
+            <path fill="#8488ad" d="M0 76h360v2H0z"/>
+            <g class="train" transform="translate(0 32)">
+                <g id="cars">
+                    <use x="0"/><use x="60"/><use x="120"/><use x="180"/><use x="240"/>
+                </g>
+                <g transform="translate(300 0)">
+                    <path fill="#0a102a" d="M0 30h2V-4H0v-5h29v4h-2V7h10V0h-2v-5h13v5h-2v7h5v5h4v8h-3v9h3v4h2v4h2v3H35v-4H0z"/>
+                    <path fill="#ffcf7e" d="M2-7h25v2H2zM37-3h9v2h-9zM51 14h3v5h-3zM48 30h5v3h2v3h-3v-2h-4z"/>
+                    <path fill="#47d9bc" d="M4-3h21v21h3V9h21v17H23v-3H4z"/>
+                    <path fill="#236470" d="M4 18h21v6H4zM26 20h23v6H26z"/>
+                    <path fill="#92edd3" d="M4-3h21v2H4zM27 9h22v3H27zM39 2h5v5h-5z"/>
+                    <path fill="#202144" d="M7 1h15v14H7zM30 9h2v17h-2zM45 9h2v17h-2z"/>
+                    <path fill="#fff2bb" d="M9 7h2V4h7v3h2v7H9z"/>
+                    <path fill="#342849" d="M13 8h1v2h-1zM17 8h1v2h-1z"/>
+                    <path fill="#f28364" d="M15 10h2v1h-2zM3 28h46v3H3zM36 16h5v5h-5z"/>
+                    <use href="#wheel" x="29" y="39"/><use href="#wheel" x="43" y="39"/>
+                    <path fill="#0a102a" d="M4 29h3v-3h11v3h3v12h-3v3H7v-3H4z"/>
+                    <path fill="#cf7860" d="M6 30h3v-2h7v2h3v10h-3v2H9v-2H6z"/>
+                    <path fill="#6c3e55" d="M8 32h2v-2h5v2h2v6h-2v2h-5v-2H8z"/>
+                    <path fill="#fff0c5" d="M11 33h3v3h-3zM14 35h13v2H14zM26 37h6v2h-6z"/>
+                    <g class="kitten">
+                        <path fill="#141633" d="M4-9v-5H1v-7h4v5h1v-6h2v-4h3v2h2v1h4v-1h2v-2h3v4h2v11h-3v2z"/>
+                        <path fill="#ffe7b5" d="M3-20h1v5h3v-6h2v-3h1v2h2v1h6v-1h2v-2h1v3h1v9h-2v3H6v-4H3z"/>
+                        <path fill="#c97b55" d="M8-21h4v3h-2v2H8zM15-21h3v2h-3zM6-15h2v2H6z"/>
+                        <path fill="#281932" d="M12-17h2v2h-2zM19-17h2v2h-2zM11-11h2v2h-2zM17-11h1v2h-1z"/>
+                        <path fill="#fd8675" d="M15-15h3v1h-3z"/>
+                        <path fill="#ffe875" d="M25-22h2v-2h2v2h2v2h-2v2h-2v-2h-2zM-2-21h2v2h-2zM4-27h2v2H4z"/>
+                    </g>
+                    <g class="steam" fill="#ffe6d0">
+                        <path d="M38-9h6v-3h-2v-2h-5v-2h-8v3h3v2h6z"/>
+                        <path opacity=".72" d="M17-16h8v-2h5v-3h-4v-2h-8v2h-4v3h3z"/>
+                        <path opacity=".48" d="M3-22h7v-3H7v-2H1v3h2z"/>
+                    </g>
+                </g>
+            </g>
+        </svg>
+        <div id="key"></div>
+    </figure>
+    <div class="controls">
+        <button id="done" type="button" aria-pressed="false">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="16" height="16" rx="4"/><path d="m6 10 3 3 5-6"/></svg>
+            <span data-copy="done"></span>
+        </button>
+        <div id="times" role="group" aria-labelledby="time-label">
+            <span id="time-label" data-copy="start"></span>
+        </div>
+    </div>
+    <p id="message" role="status" aria-atomic="true"></p>
+    <p class="scope" data-copy="scope"></p>
+</main>
+</body>
+</html>

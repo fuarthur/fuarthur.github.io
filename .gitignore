@@ -1,0 +1,17 @@
+.DS_Store
+*~
+node_modules/
+test-results/
+playwright-report/
+*.log
+
+.env
+.env.*
+*.key
+*.pem
+*.pdf
+*.docx
+*.zip
+*.tar
+*.tgz
+*.bundle

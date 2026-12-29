@@ -1,0 +1,36 @@
+.sky-pilot {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.sky-pilot .pilot-blink {
+  opacity: 0;
+}
+
+@keyframes sky-pilot-reel {
+  to { transform: translateY(-600%); }
+}
+
+@keyframes sky-pilot-blink {
+  0%, 69%, 73%, 100% { opacity: 0; }
+  70% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-pilot .pilot-scarf {
+    animation: sky-pilot-reel 600ms steps(6) infinite;
+  }
+  .sky-pilot .pilot-propeller {
+    animation: sky-pilot-reel 360ms steps(6) infinite;
+  }
+  .sky-pilot .pilot-blink {
+    animation: sky-pilot-blink 4.8s steps(1) infinite;
+  }
+}
+
+[data-still] .sky-pilot g,
+.sky-pilot[data-still] g {
+  animation: none;
+}
